@@ -1,10 +1,6 @@
 # GaitAware-BiLSTM 🚶‍♂️# GaitAware-BiLSTM 🚶‍♂️🤖# GaitAware 🚶‍♂️🤖# BiLSTM Gait Classification System# GaitAware - Thesis Dataset Exploration
 
-
-
 BiLSTM autoencoder for detecting abnormal gait patterns using MediaPipe pose estimation.**BiLSTM Autoencoder for Binary Gait Classification** **BiLSTM Autoencoder for Gait Classification** **Binary Classification of Normal vs Abnormal Gait Using MediaPipe and BiLSTM Autoencoder\*\***Author\*\*: @zalzon
-
-
 
 [![Python](https://img.shields.io/badge/Python-3.8%2B-blue)](https://www.python.org/)Detecting abnormal gait patterns using MediaPipe pose estimation and deep learning.
 
@@ -12,15 +8,9 @@ BiLSTM autoencoder for detecting abnormal gait patterns using MediaPipe pose est
 
 [![MediaPipe](https://img.shields.io/badge/MediaPipe-0.10%2B-green)](https://google.github.io/mediapipe/)Binary classification of Normal vs Abnormal gait patterns using MediaPipe pose estimation and deep learning.
 
-
-
 ---[![Python](https://img.shields.io/badge/Python-3.8%2B-blue)](https://www.python.org/)
 
-
-
 ## 🎯 Overview[![TensorFlow](https://img.shields.io/badge/TensorFlow-2.10%2B-orange)](https://www.tensorflow.org/)**Project**: Master's Thesis - Mobile Gait Analysis System
-
-
 
 Binary classification system (Normal vs Abnormal gait) using:[![MediaPipe](https://img.shields.io/badge/MediaPipe-0.10%2B-green)](https://google.github.io/mediapipe/)
 
@@ -74,19 +64,19 @@ Place test videos in `test_videos/` folder. Results saved to `results/`.
 
 ```
 
-├── scripts/              # Python pipeline (extract → prepare → train → test)Test Set Performance:
+├── scripts/ # Python pipeline (extract → prepare → train → test)Test Set Performance:
 
-├── data/                 # Processed features and training data
+├── data/ # Processed features and training data
 
-├── models/               # Trained BiLSTM models + thresholds├── Overall Accuracy: 100% (9/9 videos)- ✅ Runs on **CPU** (no GPU required)
+├── models/ # Trained BiLSTM models + thresholds├── Overall Accuracy: 100% (9/9 videos)- ✅ Runs on **CPU** (no GPU required)
 
-├── results/              # Test results (JSON + visualizations)
+├── results/ # Test results (JSON + visualizations)
 
-├── test_videos/          # Sample test videos├── Abnormal Detection: 100% (3/3)
+├── test_videos/ # Sample test videos├── Abnormal Detection: 100% (3/3)
 
 └── GPJATK-left-to-right/ # Training videos (32 normal gait)
 
-```└── Normal Detection: 100% (6/6)- ✅ Ready for **mobile integration** (TypeScript/React Native)- **BiLSTM Autoencoder** for unsupervised anomaly detectionBuild a React Native mobile app using **MediaPipe pose estimation** and **BiLSTM classification** to detect pathological gait patterns (Parkinsonian, Hemiplegic, Neuropathic, Diplegic) for Filipino clinical populations.
+`````````└── Normal Detection: 100% (6/6)- ✅ Ready for **mobile integration** (TypeScript/React Native)- **BiLSTM Autoencoder** for unsupervised anomaly detectionBuild a React Native mobile app using **MediaPipe pose estimation** and **BiLSTM classification** to detect pathological gait patterns (Parkinsonian, Hemiplegic, Neuropathic, Diplegic) for Filipino clinical populations.
 
 
 
@@ -148,21 +138,21 @@ Video → MediaPipe (extract ankles) → Normalize → BiLSTM → Reconstruction
 
                                                     Error ≥ 0.251 = Abnormal├── scripts/                     # 🐍 Python pipeline scripts
 
-```
+`````````
 
-│   ├── 01_extract_features.py   # MediaPipe feature extraction
+│ ├── 01_extract_features.py # MediaPipe feature extraction
 
 **Key Concept**: Model learns normal gait patterns. High reconstruction error = abnormal gait.
 
-│   ├── 02_prepare_data.py       # Data normalization & windowing
+│ ├── 02_prepare_data.py # Data normalization & windowing
 
 ---
 
-│   ├── 03_train_autoencoder.py  # BiLSTM model training---- ✅ **Unsupervised learning**: Train only on normal gait data
+│ ├── 03_train_autoencoder.py # BiLSTM model training---- ✅ **Unsupervised learning**: Train only on normal gait data
 
 ## 📊 Performance
 
-│   └── 04_test_inference.py     # Test classification system
+│ └── 04_test_inference.py # Test classification system
 
 | Metric | Value |
 
@@ -170,43 +160,37 @@ Video → MediaPipe (extract ankles) → Normalize → BiLSTM → Reconstruction
 
 | Accuracy | 100% (9/9) |
 
-| Abnormal Detection | 100% (3/3) |├── data/                        # 💾 Processed datasets
+| Abnormal Detection | 100% (3/3) |├── data/ # 💾 Processed datasets
 
 | Normal Detection | 100% (6/6) |
 
-│   ├── gpjatk_features.h5       # Extracted ankle landmarks## 📁 Project Structure- ✅ **Automated pipeline**: Feature extraction → Training → Testing⚠️ **CRITICAL**: Datasets are stored locally. **DO NOT** move, copy, or commit them to Git.
+│ ├── gpjatk_features.h5 # Extracted ankle landmarks## 📁 Project Structure- ✅ **Automated pipeline**: Feature extraction → Training → Testing⚠️ **CRITICAL**: Datasets are stored locally. **DO NOT** move, copy, or commit them to Git.
 
 **Error Separation**:
 
-- Normal: 0.172 ± 0.008│   ├── gpjatk_features_summary.json
+- Normal: 0.172 ± 0.008│ ├── gpjatk_features_summary.json
 
 - Abnormal: 0.395 ± 0.012
 
-- Threshold: 0.251│   ├── gpjatk_training_data.h5  # Training/validation/test windows
+- Threshold: 0.251│ ├── gpjatk_training_data.h5 # Training/validation/test windows
 
-
-
----│   └── gpjatk_training_data_summary.json
-
-
+---│ └── gpjatk_training_data_summary.json
 
 ## 📚 Documentation│```- ✅ **Excellent performance**: 85.7% overall accuracy, 100% abnormal detection
 
-
-
-- **[technical-details.md](technical-details.md)** - Complete system architecture, model details, feature engineering├── models/                      # 🧠 Trained models
+- **[technical-details.md](technical-details.md)** - Complete system architecture, model details, feature engineering├── models/ # 🧠 Trained models
 
 - **[guide-for-team.md](guide-for-team.md)** - Non-technical explanation for groupmates
 
-│   ├── bilstm_autoencoder_*_best.keras   # Best model (USE THIS).
+│ ├── bilstm*autoencoder*\*\_best.keras # Best model (USE THIS).
 
 ---
 
-│   ├── bilstm_autoencoder_*_threshold.json  # Classification threshold
+│ ├── bilstm*autoencoder*\*\_threshold.json # Classification threshold
 
 ## 📱 Mobile Integration (Future)
 
-│   └── ... (histories, plots, summaries)├── ARCHITECTURE.md              # 📘 Complete system documentation### GAIT-IT Dataset
+│ └── ... (histories, plots, summaries)├── ARCHITECTURE.md # 📘 Complete system documentation### GAIT-IT Dataset
 
 Ready for conversion to TypeScript/React Native:
 
@@ -214,47 +198,39 @@ Ready for conversion to TypeScript/React Native:
 
 - Use MediaPipe JavaScript library
 
-- Implement same preprocessing pipeline├── results/                     # 📊 Test results├── README.md                    # 📄 You are here
+- Implement same preprocessing pipeline├── results/ # 📊 Test results├── README.md # 📄 You are here
 
+See `technical-details.md` for integration guide.│ ├── test*results*\*.json # Detailed metrics
 
-
-See `technical-details.md` for integration guide.│   ├── test_results_*.json      # Detailed metrics
-
-
-
----│   └── test_results_*.png       # Visualizations├── requirements.txt             # 📦 Python dependencies---
-
-
+---│ └── test*results*\*.png # Visualizations├── requirements.txt # 📦 Python dependencies---
 
 ## 🔧 Requirements│
 
-
-
-- Python 3.8-3.11├── test_videos/                 # 🎥 Test video samples│
+- Python 3.8-3.11├── test_videos/ # 🎥 Test video samples│
 
 - TensorFlow ≥ 2.10.0
 
-- MediaPipe ≥ 0.10.0│   ├── clip_abnormal_*.mp4      # Abnormal gait samples
+- MediaPipe ≥ 0.10.0│ ├── clip*abnormal*\*.mp4 # Abnormal gait samples
 
 - OpenCV, NumPy, Matplotlib, etc. (see `requirements.txt`)
 
-│   ├── clip_normal_*.mp4        # Normal gait samples├── scripts/                     # 🐍 Python pipeline scripts- **Path**: `C:\Users\zlznspn\Desktop\Datasets Thesis\GAIT-IT`
+│ ├── clip*normal*\*.mp4 # Normal gait samples├── scripts/ # 🐍 Python pipeline scripts- **Path**: `C:\Users\zlznspn\Desktop\Datasets Thesis\GAIT-IT`
 
 **Hardware**: CPU only, 4GB+ RAM
 
-│   └── clip_threadmill.mp4      # Out-of-distribution sample
+│ └── clip_threadmill.mp4 # Out-of-distribution sample
 
 ---
 
-││   ├── 01_extract_features.py   # MediaPipe feature extraction
+││ ├── 01_extract_features.py # MediaPipe feature extraction
 
 ## 🎯 Features
 
-└── GPJATK-left-to-right/        # 🎬 Training videos (32 normal gait)
+└── GPJATK-left-to-right/ # 🎬 Training videos (32 normal gait)
 
 - ✅ Minimal landmarks (2 ankles = 4 coordinates)
 
-- ✅ Unsupervised learning (trained on normal gait only)```│   ├── 02_prepare_data.py       # Data normalization & windowing## 📊 Results Summary- **Size**: ~828 sequences
+- ✅ Unsupervised learning (trained on normal gait only)```│ ├── 02_prepare_data.py # Data normalization & windowing## 📊 Results Summary- **Size**: ~828 sequences
 
 - ✅ Fast inference (<1 second per video)
 
@@ -262,19 +238,15 @@ See `technical-details.md` for integration guide.│   ├── test_results_*.
 
 - ✅ Mobile-ready architecture
 
-**Note**: Large datasets (`GAIT-IT/`, `GPJATK/`, `gait-cycle-detector/`) are excluded from repository.│   ├── 03_train_autoencoder.py  # BiLSTM model training
+**Note**: Large datasets (`GAIT-IT/`, `GPJATK/`, `gait-cycle-detector/`) are excluded from repository.│ ├── 03_train_autoencoder.py # BiLSTM model training
 
 ---
 
-
-
 ## 👨‍💻 Author
 
----│   └── 04_test_inference.py     # Test classification system- **Gait Types**: Normal, Parkinsonian, Hemiplegic, Neuropathic, Diplegic
+---│ └── 04_test_inference.py # Test classification system- **Gait Types**: Normal, Parkinsonian, Hemiplegic, Neuropathic, Diplegic
 
 **@zalzon** - Thesis Project: Binary Gait Classification
-
-
 
 ---
 
@@ -282,34 +254,27 @@ See `technical-details.md` for integration guide.│   ├── test_results_*.
 
 ## 📖 References
 
+**Dataset**: GPJATK (Warsaw University of Technology)
 
-
-**Dataset**: GPJATK (Warsaw University of Technology)  
-
-**Tech**: MediaPipe, TensorFlow/Keras, BiLSTM, Autoencoder### 1. **Clone & Setup**├── data/                        # 💾 Processed datasets### Test Performance (7 videos):- **Modalities**: Binary Silhouettes, Binary Skeletons ⭐, GEIs, SEIs
-
-
+**Tech**: MediaPipe, TensorFlow/Keras, BiLSTM, Autoencoder### 1. **Clone & Setup**├── data/ # 💾 Processed datasets### Test Performance (7 videos):- **Modalities**: Binary Silhouettes, Binary Skeletons ⭐, GEIs, SEIs
 
 ---
 
-
-
-**Status**: Production-Ready | **Version**: 1.0 | **Updated**: Nov 10, 2025```bash│   ├── gpjatk_features.h5       # Extracted ankle landmarks
-
+**Status**: Production-Ready | **Version**: 1.0 | **Updated**: Nov 10, 2025```bash│ ├── gpjatk_features.h5 # Extracted ankle landmarks
 
 # Clone repository
 
-git clone https://github.com/YOUR_USERNAME/gaitaware-bilstm.git│   ├── gpjatk_features_summary.json- **Overall Accuracy**: 85.7% (6/7 correct)- **Priority**: Extract pre-computed skeleton keypoints
+git clone https://github.com/YOUR_USERNAME/gaitaware-bilstm.git│ ├── gpjatk_features_summary.json- **Overall Accuracy**: 85.7% (6/7 correct)- **Priority**: Extract pre-computed skeleton keypoints
 
 cd gaitaware-bilstm
 
-│   ├── gpjatk_training_data.h5  # Training/validation/test windows
+│ ├── gpjatk_training_data.h5 # Training/validation/test windows
 
 # Install dependencies
 
-pip install -r requirements.txt│   └── gpjatk_training_data_summary.json- **Normal Gait**: 75.0% (3/4 correct)
+pip install -r requirements.txt│ └── gpjatk_training_data_summary.json- **Normal Gait**: 75.0% (3/4 correct)
 
-```
+````
 
 │
 
@@ -325,9 +290,9 @@ pip install -r requirements.txt│   └── gpjatk_training_data_summary.json
 
 python scripts/04_test_inference.py│   ├── bilstm_autoencoder_*_threshold.json  # Classification threshold### Key Metrics:- **Path**: `C:\Users\zlznspn\Desktop\Datasets Thesis\GPJATK`
 
-```
+````
 
-│   └── ... (histories, plots, summaries)
+│ └── ... (histories, plots, summaries)
 
 **Output:**
 
@@ -335,15 +300,15 @@ python scripts/04_test_inference.py│   ├── bilstm_autoencoder_*_threshol
 
 - `results/test_results_TIMESTAMP.png` - Visualizations
 
-├── results/                     # 📊 Test results
+├── results/ # 📊 Test results
 
 ### 3. **View Results**
 
-│   ├── test_results_*.json      # Detailed metrics- **Normal Mean Error**: 0.225 ± 0.090- **Gait Types**: Normal only
+│ ├── test*results*\*.json # Detailed metrics- **Normal Mean Error**: 0.225 ± 0.090- **Gait Types**: Normal only
 
 Open the generated files in `results/` folder to see:
 
-- Classification for each video (Normal/Abnormal)│   └── test_results_*.png       # Visualizations
+- Classification for each video (Normal/Abnormal)│ └── test*results*\*.png # Visualizations
 
 - Reconstruction errors
 
@@ -351,23 +316,23 @@ Open the generated files in `results/` folder to see:
 
 - Visual plots
 
-├── test_videos/                 # 🎥 Test video samples
+├── test_videos/ # 🎥 Test video samples
 
 ---
 
-│   ├── clip_abnormal_*.mp4      # Abnormal gait samples- **Clear separation** between normal and abnormal distributions- **Purpose**: Ground truth validation for our feature extraction
+│ ├── clip*abnormal*\*.mp4 # Abnormal gait samples- **Clear separation** between normal and abnormal distributions- **Purpose**: Ground truth validation for our feature extraction
 
 ## 🔄 Training Pipeline (Optional)
 
-│   ├── clip_normal_*.mp4        # Normal gait samples
+│ ├── clip*normal*\*.mp4 # Normal gait samples
 
 If you want to **retrain the model** with new data:
 
-│   └── clip_threadmill.mp4      # Out-of-distribution sample---
+│ └── clip_threadmill.mp4 # Out-of-distribution sample---
 
 ### Step 1: Extract Features
 
-```bash│
+````````bash│
 
 python scripts/01_extract_features.py
 
@@ -405,17 +370,17 @@ python scripts/02_prepare_data.py
 
 python scripts/03_train_autoencoder.py├── README.md                          # This file
 
-```
+````````
 
 - Trains BiLSTM autoencoder on NORMAL gait### 1. **Setup Environment**
 
 - Saves best model to `models/`
 
-- Generates training plots and metrics├── requirements.txt                   # Python dependencies```powershell
+- Generates training plots and metrics├── requirements.txt # Python dependencies```powershell
 
 - Calculates classification threshold
 
-```bash
+````bash
 
 ### Step 4: Test Model
 
@@ -449,37 +414,37 @@ The system learns what **normal walking** looks like, then identifies deviations
 
 
 
-```
+````
 
-┌─────────────────────────────────────────────────┐### 2. **Test the System** (Recommended First Step)│   ├── 02_prepare_data.py           # Prepare training data (normalize, window)
+┌─────────────────────────────────────────────────┐### 2. **Test the System** (Recommended First Step)│ ├── 02_prepare_data.py # Prepare training data (normalize, window)
 
-│  Video Input (any format)                       │
+│ Video Input (any format) │
 
 └───────────────┬─────────────────────────────────┘
 
                 ↓
 
-┌─────────────────────────────────────────────────┐```bash│   ├── 03_train_autoencoder.py      # Train BiLSTM autoencoder```powershell
+┌─────────────────────────────────────────────────┐`bash│   ├── 03_train_autoencoder.py      # Train BiLSTM autoencoder`powershell
 
-│  MediaPipe BlazePose                            │
+│ MediaPipe BlazePose │
 
-│  - Detects 33 body landmarks                    │# Place your test videos in test_videos/ folder
+│ - Detects 33 body landmarks │# Place your test videos in test_videos/ folder
 
-│  - Extracts LEFT_ANKLE & RIGHT_ANKLE (x,y)     │
+│ - Extracts LEFT_ANKLE & RIGHT_ANKLE (x,y) │
 
-└───────────────┬─────────────────────────────────┘# Then run inference:│   └── 04_test_inference.py         # Test on new videosconda install -c conda-forge numpy pandas matplotlib seaborn jupyter opencv scikit-learn
+└───────────────┬─────────────────────────────────┘# Then run inference:│ └── 04_test_inference.py # Test on new videosconda install -c conda-forge numpy pandas matplotlib seaborn jupyter opencv scikit-learn
 
                 ↓
 
 ┌─────────────────────────────────────────────────┐python scripts/04_test_inference.py
 
-│  Feature Processing                             │
+│ Feature Processing │
 
-│  - Smoothing (5-frame moving average)          │```│pip install mediapipe tensorflow
+│ - Smoothing (5-frame moving average) │```│pip install mediapipe tensorflow
 
-│  - Interpolation (handle missing frames)       │
+│ - Interpolation (handle missing frames) │
 
-│  - Normalization (center & scale)              │
+│ - Normalization (center & scale) │
 
 └───────────────┬─────────────────────────────────┘
 
@@ -487,11 +452,11 @@ The system learns what **normal walking** looks like, then identifies deviations
 
 ┌─────────────────────────────────────────────────┐
 
-│  BiLSTM Autoencoder (156K parameters)          │- `results/test_results_TIMESTAMP.json` - Detailed metrics
+│ BiLSTM Autoencoder (156K parameters) │- `results/test_results_TIMESTAMP.json` - Detailed metrics
 
-│  - Trained on NORMAL gait only                  │
+│ - Trained on NORMAL gait only │
 
-│  - Learns to reconstruct normal patterns       │- `results/test_results_TIMESTAMP.png` - Visualizations│   ├── gpjatk_features.h5           # Extracted features from GPJATK
+│ - Learns to reconstruct normal patterns │- `results/test_results_TIMESTAMP.png` - Visualizations│ ├── gpjatk_features.h5 # Extracted features from GPJATK
 
 └───────────────┬─────────────────────────────────┘
 
@@ -499,25 +464,25 @@ The system learns what **normal walking** looks like, then identifies deviations
 
 ┌─────────────────────────────────────────────────┐
 
-│  Reconstruction Error Calculation               │### 3. **View Results**│   ├── gpjatk_features_summary.json # Feature extraction summary### 2. Launch Jupyter Notebooks
+│ Reconstruction Error Calculation │### 3. **View Results**│ ├── gpjatk_features_summary.json # Feature extraction summary### 2. Launch Jupyter Notebooks
 
-│  error = mean_squared_error(input, output)     │
+│ error = mean_squared_error(input, output) │
 
 └───────────────┬─────────────────────────────────┘
 
                 ↓
 
-┌─────────────────────────────────────────────────┐Open the generated files in `results/` folder to see:│   ├── gpjatk_training_data.h5      # Prepared training/val/test data
+┌─────────────────────────────────────────────────┐Open the generated files in `results/` folder to see:│ ├── gpjatk_training_data.h5 # Prepared training/val/test data
 
-│  Classification                                 │
+│ Classification │
 
-│  if error >= 0.251 → "Abnormal"               │- Classification for each video (Normal/Abnormal)
+│ if error >= 0.251 → "Abnormal" │- Classification for each video (Normal/Abnormal)
 
-│  if error < 0.251  → "Normal"                  │
+│ if error < 0.251 → "Normal" │
 
-└─────────────────────────────────────────────────┘- Reconstruction errors│   └── gpjatk_training_data_summary.json  # Data preparation summary```powershell
+└─────────────────────────────────────────────────┘- Reconstruction errors│ └── gpjatk_training_data_summary.json # Data preparation summary```powershell
 
-```
+````
 
 - Confidence metrics
 
@@ -561,13 +526,13 @@ Decoder:If you want to **retrain the model** with new data:│   ├── bilst
 
 Output: (60 frames, 4 features) → Reconstructed sequence```bash
 
-```
+````
 
-python scripts/01_extract_features.py│   ├── bilstm_autoencoder_*_history.json    # Training history```powershell
+python scripts/01*extract_features.py│ ├── bilstm_autoencoder*\*\_history.json # Training history```powershell
 
 ---
 
-```
+````
 
 ## 📊 Performance Metrics
 
@@ -597,19 +562,17 @@ python scripts/01_extract_features.py│   ├── bilstm_autoencoder_*_histor
 
 python scripts/02_prepare_data.py│Open notebooks in order:
 
-```
+````
 
-Normal Gait:     Mean = 0.172 ± 0.008```
+Normal Gait: Mean = 0.172 ± 0.008```
 
-Threshold:       0.251 ━━━━━━━━━━━ DECISION BOUNDARY
+Threshold: 0.251 ━━━━━━━━━━━ DECISION BOUNDARY
 
-Abnormal Gait:   Mean = 0.395 ± 0.012- Normalizes features├── results/                          # Test results
-
-
+Abnormal Gait: Mean = 0.395 ± 0.012- Normalizes features├── results/ # Test results
 
 Separation Factor: 2.3x (no overlap!)- Creates 60-frame sliding windows
 
-```
+`````
 
 - Splits into train/val/test sets│   ├── test_results_*.json          # Detailed test results1. `01_gait_it_exploration.ipynb` - Explore GAIT-IT structure and skeleton format
 
@@ -713,11 +676,11 @@ The treadmill video (`clip_threadmill.mp4`) is classified as "abnormal" because:
 
 ### Current: Python System### Core Concept:
 
-```
+`````
 
-Video → MediaPipe (Python) → BiLSTM (Keras) → ClassificationThe system learns what **normal walking** looks like, then identifies deviations.├── test_videos/                      # Test videos (3 abnormal, 4 normal)- [ ] Load 5 sample skeleton files
+Video → MediaPipe (Python) → BiLSTM (Keras) → ClassificationThe system learns what **normal walking** looks like, then identifies deviations.├── test_videos/ # Test videos (3 abnormal, 4 normal)- [ ] Load 5 sample skeleton files
 
-```
+```````
 
 
 
@@ -757,13 +720,13 @@ Camera → MediaPipe (JS) → BiLSTM (TensorFlow.js) → UI Display
 
    npm install @mediapipe/pose│  - Extracts LEFT_ANKLE & RIGHT_ANKLE (x,y)     │
 
-   ```
+```````
 
 └───────────────┬─────────────────────────────────┘
 
 3. **Implement Same Preprocessing**
 
-   - Extract landmarks 27 (left ankle) and 28 (right ankle)                ↓---- [ ] Identify skeleton format (OpenPose BODY_25 likely)
+   - Extract landmarks 27 (left ankle) and 28 (right ankle) ↓---- [ ] Identify skeleton format (OpenPose BODY_25 likely)
 
    - Apply smoothing (5-frame moving average)
 
@@ -771,19 +734,19 @@ Camera → MediaPipe (JS) → BiLSTM (TensorFlow.js) → UI Display
 
    - Create 60-frame sliding windows
 
-│  Feature Processing                             │- [ ] Create mapping: GAIT-IT → MediaPipe 33 landmarks
+│ Feature Processing │- [ ] Create mapping: GAIT-IT → MediaPipe 33 landmarks
 
 4. **Run Inference**
 
-   - Load TensorFlow.js model│  - Smoothing (5-frame moving average)          │
+   - Load TensorFlow.js model│ - Smoothing (5-frame moving average) │
 
    - Process camera frames in real-time
 
-   - Compare errors with threshold (0.251083)│  - Interpolation (handle missing frames)       │## 🚀 Quick Start- [ ] Visualize skeleton overlay
+   - Compare errors with threshold (0.251083)│ - Interpolation (handle missing frames) │## 🚀 Quick Start- [ ] Visualize skeleton overlay
 
    - Display results in UI
 
-│  - Normalization (center & scale)              │
+│ - Normalization (center & scale) │
 
 **See `ARCHITECTURE.md`** for detailed integration guide.
 
@@ -799,59 +762,47 @@ Camera → MediaPipe (JS) → BiLSTM (TensorFlow.js) → UI Display
 
 ### For Team Members:
 
-│  BiLSTM Autoencoder (156K parameters)          │
+│ BiLSTM Autoencoder (156K parameters) │
 
-1. **[ARCHITECTURE.md](ARCHITECTURE.md)** - Complete technical documentation
+1.  **[ARCHITECTURE.md](ARCHITECTURE.md)** - Complete technical documentation
 
-   - System architecture diagrams│  - Trained on NORMAL gait only                  │### Thursday: GPJATK Inspection
+    - System architecture diagrams│ - Trained on NORMAL gait only │### Thursday: GPJATK Inspection
 
-   - Model architecture details
+    - Model architecture details
 
-   - Feature engineering rationale│  - Learns to reconstruct normal patterns       │
+    - Feature engineering rationale│ - Learns to reconstruct normal patterns │
 
-   - Training process explanation
+    - Training process explanation
 
-   - Performance analysis└───────────────┬─────────────────────────────────┘```powershell
+    - Performance analysis└───────────────┬─────────────────────────────────┘```powershell
 
-   - Mobile integration guide
+    - Mobile integration guide
 
-                ↓
+                 ↓
 
-2. **[FOR_GROUPMATES.md](FOR_GROUPMATES.md)** - Non-technical explanation
+2.  **[FOR_GROUPMATES.md](FOR_GROUPMATES.md)** - Non-technical explanation
 
-   - Simple analogies┌─────────────────────────────────────────────────┐pip install -r requirements.txt- [ ] Locate CSV ground truth files
+    - Simple analogies┌─────────────────────────────────────────────────┐pip install -r requirements.txt- [ ] Locate CSV ground truth files
 
-   - No jargon
+    - No jargon
 
-   - Team collaboration guide│  Reconstruction Error Calculation               │
+    - Team collaboration guide│ Reconstruction Error Calculation │
 
+3.  **README.md** (this file) - Quick start and overview│ error = mean_squared_error(input, output) │```- [ ] Parse one subject's MoCap data
 
+4.  **Code Comments** - All scripts heavily documented└───────────────┬─────────────────────────────────┘
 
-3. **README.md** (this file) - Quick start and overview│  error = mean_squared_error(input, output)     │```- [ ] Parse one subject's MoCap data
-
-
-
-4. **Code Comments** - All scripts heavily documented└───────────────┬─────────────────────────────────┘
-
-
-
----                ↓- [ ] Extract: step length, cadence, joint angles
-
-
+--- ↓- [ ] Extract: step length, cadence, joint angles
 
 ## 🎯 Key Features┌─────────────────────────────────────────────────┐
 
+### ✅ What Makes This System Unique:│ Classification │### 2. Extract Features (if needed)- [ ] Create loader utility: `utils/gpjatk_loader.py`
 
-
-### ✅ What Makes This System Unique:│  Classification                                 │### 2. Extract Features (if needed)- [ ] Create loader utility: `utils/gpjatk_loader.py`
-
-
-
-1. **Minimal Features**: Only 2 landmarks (4 coordinates)│  if error >= 0.251 → "Abnormal"               │
+1. **Minimal Features**: Only 2 landmarks (4 coordinates)│ if error >= 0.251 → "Abnormal" │
 
    - Faster processing
 
-   - Less noise│  if error < 0.251  → "Normal"                  │
+   - Less noise│ if error < 0.251 → "Normal" │
 
    - Easier to understand
 
@@ -862,8 +813,6 @@ Camera → MediaPipe (JS) → BiLSTM (TensorFlow.js) → UI Display
    - Don't need labeled abnormal samples``````powershell### Friday: Documentation
 
    - Generalizes to any deviation from normal
-
-
 
 3. **High Accuracy**: 100% on valid test set
 
@@ -879,15 +828,13 @@ Camera → MediaPipe (JS) → BiLSTM (TensorFlow.js) → UI Display
 
    - Mobile-ready performance
 
-
-
 5. **Reproducible**: Complete pipeline included
 
    - All code, data processing, training### Model Architecture:- [ ] Complete `datasets/gpjatk_analysis.md`
 
    - Easy to retrain with new data
 
-```
+````
 
 ---
 
@@ -909,13 +856,13 @@ python scripts/04_test_inference.py  BiLSTM(64 units) → Dropout(0.2) →
 
 # Results will be saved in results/ folder  BiLSTM(32 units) → Dropout(0.2) → ```powershell---
 
-```
+````
 
-  Dense(16 units)   ← Latent Representation
+Dense(16 units) ← Latent Representation
 
 ### Example 2: Custom Training
 
-```bashpython scripts/02_prepare_data.py
+````bashpython scripts/02_prepare_data.py
 
 # 1. Place normal gait videos in GPJATK-left-to-right/
 
@@ -929,13 +876,13 @@ python scripts/03_train_autoencoder.py
 
 python scripts/04_test_inference.py  BiLSTM(32 units) → Dropout(0.2) →
 
-```
+````
 
-  BiLSTM(64 units) → Dropout(0.2) →
+BiLSTM(64 units) → Dropout(0.2) →
 
 ---
 
-  TimeDistributed Dense(4 units)
+TimeDistributed Dense(4 units)
 
 ## 🐛 Troubleshooting
 
@@ -947,31 +894,27 @@ Output: (60 frames, 4 features) → Reconstructed sequence
 
 1. **"No module named 'tensorflow'"**
 
-   ```bash```Datasets Thesis/
+   `bash`Datasets Thesis/
 
    pip install -r requirements.txt
 
    ```
 
+   ```
 
-
-2. **"Model file not found"**---```powershell├── README.md                       # This file
+2. **"Model file not found"**---```powershell├── README.md # This file
 
    - Ensure you've run training scripts first
 
    - Check `models/` folder for `*_best.keras` file
 
-
-
-3. **"Video cannot be read"**## 📊 Performance Metricspython scripts/03_train_autoencoder.py├── requirements.txt                # Python dependencies
+3. **"Video cannot be read"**## 📊 Performance Metricspython scripts/03_train_autoencoder.py├── requirements.txt # Python dependencies
 
    - Check video format (MP4, AVI supported)
 
    - Try re-encoding: `ffmpeg -i input.mp4 output.mp4`
 
-
-
-4. **Poor accuracy on your videos**### Test Results:```├── inspect_datasets.py             # Basic inspection script
+4. **Poor accuracy on your videos**### Test Results:```├── inspect_datasets.py # Basic inspection script
 
    - Ensure camera angle shows full body
 
@@ -979,7 +922,7 @@ Output: (60 frames, 4 features) → Reconstructed sequence
 
    - Verify walking direction (left-to-right)
 
-| Metric | Value |├── dataset_summary.md              # Auto-generated summary
+| Metric | Value |├── dataset_summary.md # Auto-generated summary
 
 ---
 
@@ -995,7 +938,7 @@ Output: (60 frames, 4 features) → Reconstructed sequence
 
 **Discuss:**
 
-1. **Use Case**: Real-time vs post-recording analysis?| Normal Detection | **100%** (6/6) |├── notebooks/                      # Jupyter exploration notebooks
+1. **Use Case**: Real-time vs post-recording analysis?| Normal Detection | **100%** (6/6) |├── notebooks/ # Jupyter exploration notebooks
 
 2. **User Experience**: How to display results sensitively?
 
@@ -1003,7 +946,7 @@ Output: (60 frames, 4 features) → Reconstructed sequence
 
 4. **Clinical Validation**: Medical disclaimer needed?
 
-| False Negatives | 0 |```powershell│   ├── 01_gait_it_exploration.ipynb
+| False Negatives | 0 |```powershell│ ├── 01_gait_it_exploration.ipynb
 
 **Technical Decisions:**
 
@@ -1011,31 +954,29 @@ Output: (60 frames, 4 features) → Reconstructed sequence
 
 - Battery consumption considerations
 
-- Offline functionality requirements### Error Distribution:python scripts/04_test_inference.py│   ├── 02_gpjatk_exploration.ipynb
+- Offline functionality requirements### Error Distribution:python scripts/04_test_inference.py│ ├── 02_gpjatk_exploration.ipynb
 
 - Different walking contexts (stairs, slopes, outdoor)
 
-
-
 **Read First:**
 
-- `ARCHITECTURE.md` - Complete system understanding``````│   └── 03_skeleton_mapping.ipynb
+- `ARCHITECTURE.md` - Complete system understanding``````│ └── 03_skeleton_mapping.ipynb
 
 - `FOR_GROUPMATES.md` - Non-technical explanation
 
-- Test results in `results/` folderNormal Gait:     Mean = 0.172 ± 0.008
+- Test results in `results/` folderNormal Gait: Mean = 0.172 ± 0.008
 
 - Review code comments in `scripts/`
 
-Threshold:       0.251 ━━━━━━━━━━━ DECISION BOUNDARY│
+Threshold: 0.251 ━━━━━━━━━━━ DECISION BOUNDARY│
 
 ---
 
-Abnormal Gait:   Mean = 0.395 ± 0.012
+Abnormal Gait: Mean = 0.395 ± 0.012
 
 ## 🤝 Contributing
 
----├── utils/                          # Dataset loading utilities
+---├── utils/ # Dataset loading utilities
 
 ### For Team Development:
 
@@ -1043,15 +984,15 @@ Separation Factor: 2.3x (no overlap!)
 
 1. **Test Thoroughly**
 
-   ```bash```│   ├── gait_it_loader.py
+   `bash`│ ├── gait_it_loader.py
 
    python scripts/04_test_inference.py
 
    ```
 
+   ```
 
-
-2. **Document Changes**### Why 100% Accuracy?## 🎯 How It Works│   ├── gpjatk_loader.py
+2. **Document Changes**### Why 100% Accuracy?## 🎯 How It Works│ ├── gpjatk_loader.py
 
    - Update this README
 
@@ -1059,9 +1000,9 @@ Separation Factor: 2.3x (no overlap!)
 
    - Update ARCHITECTURE.md if needed
 
-2. **Robust Features**: Ankles capture essential gait dynamics│   └── visualization.py
+3. **Robust Features**: Ankles capture essential gait dynamics│ └── visualization.py
 
-3. **Version Control**
+4. **Version Control**
 
    ```bash3. **Strong Architecture**: BiLSTM captures temporal patterns
 
@@ -1073,17 +1014,11 @@ Separation Factor: 2.3x (no overlap!)
 
    ```
 
-
-
-------- Uses **MediaPipe BlazePose** to detect 33 body landmarks├── datasets/                       # Dataset documentation (not data)
-
-
+------- Uses **MediaPipe BlazePose** to detect 33 body landmarks├── datasets/ # Dataset documentation (not data)
 
 ## 📊 Project Timeline
 
-
-
-- ✅ **Phase 1**: MediaPipe integration + Feature extraction## 🎥 About Test Videos- Extracts only **2 ankle landmarks** (left & right)│   ├── gait_it_analysis.md
+- ✅ **Phase 1**: MediaPipe integration + Feature extraction## 🎥 About Test Videos- Extracts only **2 ankle landmarks** (left & right)│ ├── gait_it_analysis.md
 
 - ✅ **Phase 2**: BiLSTM autoencoder training
 
@@ -1091,7 +1026,7 @@ Separation Factor: 2.3x (no overlap!)
 
 - ✅ **Phase 4**: Code organization + Documentation
 
-- 🔄 **Phase 5**: Model conversion to TensorFlow.js### Included Test Set:- Normalizes coordinates (0-1 range)│   ├── gpjatk_analysis.md
+- 🔄 **Phase 5**: Model conversion to TensorFlow.js### Included Test Set:- Normalizes coordinates (0-1 range)│ ├── gpjatk_analysis.md
 
 - ⏸️ **Phase 6**: React Native mobile app integration
 
@@ -1099,7 +1034,7 @@ Separation Factor: 2.3x (no overlap!)
 
 ---
 
-- **6 Normal Gait Videos**: Healthy overground walking- Applies smoothing (5-frame window)│   └── skeleton_mapping.md
+- **6 Normal Gait Videos**: Healthy overground walking- Applies smoothing (5-frame window)│ └── skeleton_mapping.md
 
 ## 📖 References
 
@@ -1115,7 +1050,7 @@ Separation Factor: 2.3x (no overlap!)
 
 ### Technologies:
 
-- **MediaPipe**: Google's pose estimation frameworkThe treadmill video (`clip_threadmill.mp4`) is classified as "abnormal" because:- Output: 4 features per frame [left_x, left_y, right_x, right_y]├── GAIT-IT/                        # ⚠️ NOT in Git (local only)
+- **MediaPipe**: Google's pose estimation frameworkThe treadmill video (`clip_threadmill.mp4`) is classified as "abnormal" because:- Output: 4 features per frame [left_x, left_y, right_x, right_y]├── GAIT-IT/ # ⚠️ NOT in Git (local only)
 
 - **TensorFlow/Keras**: Deep learning framework
 
@@ -1123,7 +1058,7 @@ Separation Factor: 2.3x (no overlap!)
 
 - **Autoencoder**: Unsupervised anomaly detection architecture
 
-- Treadmill biomechanics differ from overground│   ├── Diplegic/
+- Treadmill biomechanics differ from overground│ ├── Diplegic/
 
 ---
 
@@ -1131,33 +1066,21 @@ Separation Factor: 2.3x (no overlap!)
 
 ## 👨‍💻 Author
 
-### 2. Data Preparation│   ├── Hemiplegic/
+### 2. Data Preparation│ ├── Hemiplegic/
 
 **@zalzon**
 
 Thesis Project: Binary Gait Classification System**For production**: Train on relevant walking contexts (indoor, outdoor, overground, etc.)
 
-
-
----- Creates **60-frame sliding windows** (2.4 seconds at 25fps)│   ├── Neuropathic/
-
-
+---- Creates **60-frame sliding windows** (2.4 seconds at 25fps)│ ├── Neuropathic/
 
 ## 📄 License---
 
-
-
-[To be determined by team]- 50% overlap between windows│   ├── Normal/
-
-
+[To be determined by team]- 50% overlap between windows│ ├── Normal/
 
 ---## 🔧 System Requirements
 
-
-
-## 🙏 Acknowledgments- Normalizes using training statistics (center + scale)│   └── Parkinson/
-
-
+## 🙏 Acknowledgments- Normalizes using training statistics (center + scale)│ └── Parkinson/
 
 - GPJATK dataset creators### Software:
 
@@ -1165,29 +1088,19 @@ Thesis Project: Binary Gait Classification System**For production**: Train on re
 
 - Groupmates for collaboration- **Python**: 3.8 - 3.11- Splits: 80% train, 10% validation, 10% test│
 
-
-
 ---- **Dependencies**: See `requirements.txt`
 
-
-
-**Last Updated**: November 10, 2025    - TensorFlow ≥ 2.10.0└── GPJATK/                         # ⚠️ NOT in Git (local only)
+**Last Updated**: November 10, 2025 - TensorFlow ≥ 2.10.0└── GPJATK/ # ⚠️ NOT in Git (local only)
 
 **Version**: 1.0
 
-**Status**: Production-Ready  - MediaPipe ≥ 0.10.0
+**Status**: Production-Ready - MediaPipe ≥ 0.10.0
 
+--- - OpenCV ≥ 4.8.0### 3. Model Architecture ├── Gait_Data/
 
+## 📌 Quick Links - NumPy, Matplotlib, Seaborn, etc.
 
----  - OpenCV ≥ 4.8.0### 3. Model Architecture    ├── Gait_Data/
-
-
-
-## 📌 Quick Links  - NumPy, Matplotlib, Seaborn, etc.
-
-
-
-- 📘 [Complete System Documentation](ARCHITECTURE.md)**BiLSTM Encoder-Decoder Autoencoder** (156,692 parameters):    ├── Sequences/
+- 📘 [Complete System Documentation](ARCHITECTURE.md)**BiLSTM Encoder-Decoder Autoencoder** (156,692 parameters): ├── Sequences/
 
 - 👥 [Non-Technical Guide](FOR_GROUPMATES.md)
 
@@ -1195,7 +1108,7 @@ Thesis Project: Binary Gait Classification System**For production**: Train on re
 
 - 🎥 [Test Videos](test_videos/)
 
-- 📊 [Latest Results](results/)- **CPU**: Any modern processor (no GPU required)    └── Matlab_scripts/
+- 📊 [Latest Results](results/)- **CPU**: Any modern processor (no GPU required) └── Matlab_scripts/
 
 - 🧠 [Trained Models](models/)
 
@@ -1206,8 +1119,6 @@ Thesis Project: Binary Gait Classification System**For production**: Train on re
 - **Storage**: ~2GB for models and data````
 
 **Need Help?** Review `ARCHITECTURE.md` for detailed explanations of every component, or `FOR_GROUPMATES.md` for a simple explanation.
-
-
 
 ### Performance:Encoder:
 
@@ -1361,7 +1272,7 @@ Camera → MediaPipe (JS) → BiLSTM (TensorFlow.js) → UI Display- Loss: Mean 
 
    - Easier to understand
 
-````````
+````
 
 2. **Unsupervised Learning**: Trained only on normal gait
 
