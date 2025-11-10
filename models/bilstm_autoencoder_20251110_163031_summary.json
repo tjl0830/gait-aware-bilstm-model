@@ -1,0 +1,5 @@
+{
+  "model_name": "bilstm_autoencoder_20251110_163031",
+  "timestamp": "20251110_163031",
+  "architecture": {
+    "sequence_length": 

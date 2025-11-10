@@ -1,0 +1,70 @@
+# GaitAware - Git Ignore File
+
+# ========================================
+# CRITICAL: Do NOT commit dataset files
+# ========================================
+GAIT-IT/
+GPJATK/
+gait-cycle-detector/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*/.ipynb_checkpoints/*
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.bak
+*.log
+
+# Model files (large - keep locally generated)
+# Uncomment if you don't want to track models
+# *.h5
+# *.keras
+
+# Data outputs (keep for project history)
+# results/
+# data/
+
+# Keep dataset documentation
+!datasets/
+!datasets/*.md
