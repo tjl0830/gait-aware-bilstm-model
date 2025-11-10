@@ -1,62 +1,74 @@
-# GaitAware-BiLSTM 🚶‍♂️# GaitAware-BiLSTM 🚶‍♂️# GaitAware-BiLSTM 🚶‍♂️🤖# GaitAware 🚶‍♂️🤖# BiLSTM Gait Classification System# GaitAware - Thesis Dataset Exploration
+# GaitAware-BiLSTM# GaitAware-BiLSTM 🚶‍♂️# GaitAware-BiLSTM 🚶‍♂️# GaitAware-BiLSTM 🚶‍♂️🤖# GaitAware 🚶‍♂️🤖# BiLSTM Gait Classification System# GaitAware - Thesis Dataset Exploration
 
+Binary gait classification using BiLSTM autoencoder and MediaPipe.BiLSTM autoencoder for binary gait classification using MediaPipe pose estimation.BiLSTM autoencoder for detecting abnormal gait patterns using MediaPipe pose estimation.**BiLSTM Autoencoder for Binary Gait Classification** **BiLSTM Autoencoder for Gait Classification** **Binary Classification of Normal vs Abnormal Gait Using MediaPipe and BiLSTM Autoencoder\*\***Author\*\*: @zalzon
 
+**Test Accuracy: 100%** (9/9 videos)[![Python](https://img.shields.io/badge/Python-3.8%2B-blue)](https://www.python.org/)[![Python](https://img.shields.io/badge/Python-3.8%2B-blue)](https://www.python.org/)Detecting abnormal gait patterns using MediaPipe pose estimation and deep learning.
 
-BiLSTM autoencoder for binary gait classification using MediaPipe pose estimation.BiLSTM autoencoder for detecting abnormal gait patterns using MediaPipe pose estimation.**BiLSTM Autoencoder for Binary Gait Classification** **BiLSTM Autoencoder for Gait Classification** **Binary Classification of Normal vs Abnormal Gait Using MediaPipe and BiLSTM Autoencoder\*\***Author\*\*: @zalzon
+---[![TensorFlow](https://img.shields.io/badge/TensorFlow-2.10%2B-orange)](https://www.tensorflow.org/)
 
+## Quick Start[![MediaPipe](https://img.shields.io/badge/MediaPipe-0.10%2B-green)](https://google.github.io/mediapipe/)[![TensorFlow](https://img.shields.io/badge/TensorFlow-2.10%2B-orange)](https://www.tensorflow.org/)
 
-
-[![Python](https://img.shields.io/badge/Python-3.8%2B-blue)](https://www.python.org/)[![Python](https://img.shields.io/badge/Python-3.8%2B-blue)](https://www.python.org/)Detecting abnormal gait patterns using MediaPipe pose estimation and deep learning.
-
-[![TensorFlow](https://img.shields.io/badge/TensorFlow-2.10%2B-orange)](https://www.tensorflow.org/)
-
-[![MediaPipe](https://img.shields.io/badge/MediaPipe-0.10%2B-green)](https://google.github.io/mediapipe/)[![TensorFlow](https://img.shields.io/badge/TensorFlow-2.10%2B-orange)](https://www.tensorflow.org/)
-
-
-
----[![MediaPipe](https://img.shields.io/badge/MediaPipe-0.10%2B-green)](https://google.github.io/mediapipe/)Binary classification of Normal vs Abnormal gait patterns using MediaPipe pose estimation and deep learning.
-
-
-
-## 🎯 Overview---[![Python](https://img.shields.io/badge/Python-3.8%2B-blue)](https://www.python.org/)
-
-
-
-Binary classification system that detects abnormal gait patterns:## 🎯 Overview[![TensorFlow](https://img.shields.io/badge/TensorFlow-2.10%2B-orange)](https://www.tensorflow.org/)**Project**: Master's Thesis - Mobile Gait Analysis System
-
-- Extracts **2 ankle landmarks** using MediaPipe
-
-- Trains **BiLSTM autoencoder** on normal gait onlyBinary classification system (Normal vs Abnormal gait) using:[![MediaPipe](https://img.shields.io/badge/MediaPipe-0.10%2B-green)](https://google.github.io/mediapipe/)
-
-- Classifies based on **reconstruction error threshold**
-
-- **MediaPipe** for ankle landmark extraction (2 points only)
-
-**Performance**: 100% accuracy (9/9 test videos)
-
-- **BiLSTM Autoencoder** for unsupervised anomaly detection[![License](https://img.shields.io/badge/License-TBD-lightgrey)]()---
-
----
-
-- **Threshold-based** classification
-
-## 🚀 Quick Start
-
-------**Current Phase**: Week 1 - Dataset Exploration (Nov 2025)
-
-```bash
-
-# Install dependencies**Test Performance**: 100% accuracy (9/9 videos)
+```bash---[![MediaPipe](https://img.shields.io/badge/MediaPipe-0.10%2B-green)](https://google.github.io/mediapipe/)Binary classification of Normal vs Abnormal gait patterns using MediaPipe pose estimation and deep learning.
 
 pip install -r requirements.txt
 
+python scripts/04_test_inference.py## 🎯 Overview---[![Python](https://img.shields.io/badge/Python-3.8%2B-blue)](https://www.python.org/)
+
+```
+
+Binary classification system that detects abnormal gait patterns:## 🎯 Overview[![TensorFlow](https://img.shields.io/badge/TensorFlow-2.10%2B-orange)](https://www.tensorflow.org/)**Project**: Master's Thesis - Mobile Gait Analysis System
+
+---
+
+- Extracts **2 ankle landmarks** using MediaPipe
+
+## Pipeline
+
+- Trains **BiLSTM autoencoder** on normal gait onlyBinary classification system (Normal vs Abnormal gait) using:[![MediaPipe](https://img.shields.io/badge/MediaPipe-0.10%2B-green)](https://google.github.io/mediapipe/)
+
+1. `01_extract_features.py` - Extract ankle landmarks
+
+2. `02_prepare_data.py` - Normalize and window data - Classifies based on **reconstruction error threshold**
+
+3. `03_train_autoencoder.py` - Train BiLSTM model
+
+4. `04_test_inference.py` - Test on videos- **MediaPipe** for ankle landmark extraction (2 points only)
+
+---**Performance**: 100% accuracy (9/9 test videos)
+
+## How It Works- **BiLSTM Autoencoder** for unsupervised anomaly detection[![License](https://img.shields.io/badge/License-TBD-lightgrey)]()---
+
+- Extracts 2 ankle landmarks from videos (MediaPipe)---
+
+- Trains BiLSTM on normal gait patterns only
+
+- High reconstruction error = abnormal gait- **Threshold-based** classification
+
+**Threshold**: 0.251 ## 🚀 Quick Start
+
+**Normal error**: ~0.17
+
+**Abnormal error**: ~0.40------**Current Phase**: Week 1 - Dataset Exploration (Nov 2025)
+
+---```bash
+
+## Documentation# Install dependencies**Test Performance**: 100% accuracy (9/9 videos)
+
+- [technical-details.md](technical-details.md) - Full system detailspip install -r requirements.txt
+
+- [guide-for-team.md](guide-for-team.md) - Team guide
+
 ## 🎯 Project Overview## 🎯 Project Overview
+
+---
 
 # Test the system
 
+**Author**: @zalzon | **Status**: Production-Ready
+
 python scripts/04_test_inference.py---
 
-```
+````
 
 This project implements an **unsupervised deep learning system** that:## 📋 Project Overview---
 
@@ -72,21 +84,21 @@ Place test videos in `test_videos/` folder. Results saved to `results/`.
 
 ```bash
 
-```
+````
 
-├── scripts/              # Complete pipeline (4 Python scripts)# Install dependencies- ✅ Uses only **2 body landmarks** (left & right ankles)This project implements an **unsupervised deep learning system** that:
+├── scripts/ # Complete pipeline (4 Python scripts)# Install dependencies- ✅ Uses only **2 body landmarks** (left & right ankles)This project implements an **unsupervised deep learning system** that:
 
-├── data/                 # Processed features and training data
+├── data/ # Processed features and training data
 
-├── models/               # Trained BiLSTM models + thresholdspip install -r requirements.txt
+├── models/ # Trained BiLSTM models + thresholdspip install -r requirements.txt
 
-├── results/              # Test results with visualizations
+├── results/ # Test results with visualizations
 
-├── test_videos/          # Sample test videos- ✅ Processes videos in **<1 second**
+├── test_videos/ # Sample test videos- ✅ Processes videos in **<1 second**
 
 └── GPJATK-left-to-right/ # Training videos (32 normal gait)
 
-```# Test the system
+``````````# Test the system
 
 
 
@@ -280,11 +292,11 @@ See `technical-details.md` for integration guide.                               
 
 ✅ **Minimal features** - Only 2 landmarks (4 coordinates)  `````````
 
-✅ **Unsupervised learning** - Trained on normal gait only  
+✅ **Unsupervised learning** - Trained on normal gait only
 
 ✅ **Fast inference** - Less than 1 second per video  │ ├── 01_extract_features.py # MediaPipe feature extraction
 
-✅ **High accuracy** - 100% on test set  
+✅ **High accuracy** - 100% on test set
 
 ✅ **Mobile-ready** - Prepared for conversion**Key Concept**: Model learns normal gait patterns. High reconstruction error = abnormal gait.
 
@@ -436,13 +448,13 @@ cd gaitaware-bilstm
 
 pip install -r requirements.txt│ └── gpjatk_training_data_summary.json- **Normal Gait**: 75.0% (3/4 correct)
 
-````
+``````````
 
 │
 
 ### 2. **Test the System** (Recommended First Step)
 
-├── models/                      # 🧠 Trained models- **Abnormal Gait**: 100.0% (3/3 correct)### GPJATK Dataset
+├── models/ # 🧠 Trained models- **Abnormal Gait**: 100.0% (3/3 correct)### GPJATK Dataset
 
 ```bash
 
@@ -452,7 +464,7 @@ pip install -r requirements.txt│ └── gpjatk_training_data_summary.json- 
 
 python scripts/04_test_inference.py│   ├── bilstm_autoencoder_*_threshold.json  # Classification threshold### Key Metrics:- **Path**: `C:\Users\zlznspn\Desktop\Datasets Thesis\GPJATK`
 
-````
+```
 
 │ └── ... (histories, plots, summaries)
 
