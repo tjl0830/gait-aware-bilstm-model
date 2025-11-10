@@ -20,6 +20,7 @@ os.environ['TF_CPP_MIN_LOG_LEVEL'] = '3'  # Suppress TensorFlow messages
 os.environ['TF_ENABLE_ONEDNN_OPTS'] = '0'  # Disable oneDNN messages
 os.environ['GLOG_minloglevel'] = '3'  # Suppress GLOG messages
 os.environ['MEDIAPIPE_DISABLE_GPU'] = '1'  # Disable GPU warnings
+os.environ['ABSL_MIN_LOG_LEVEL'] = '3'  # Suppress ABSL warnings
 
 import warnings
 warnings.filterwarnings('ignore')  # Suppress all Python warnings
