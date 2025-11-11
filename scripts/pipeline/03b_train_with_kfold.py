@@ -170,10 +170,22 @@ def kfold_cross_validation(data_file, n_splits=5, output_dir='models'):
     # Load data
     logger.info("Loading data...")
     with h5py.File(data_file, 'r') as f:
-        train_data = f['train'][:]
-        val_data = f['val'][:]
-        test_data = f['test'][:]
-        
+        # support structured HDF5 where each split is a group with 'windows' dataset
+        if 'train' in f and 'windows' in f['train']:
+            train_data = f['train']['windows'][:]
+        else:
+            train_data = f['train'][:]
+
+        if 'val' in f and 'windows' in f['val']:
+            val_data = f['val']['windows'][:]
+        else:
+            val_data = f['val'][:]
+
+        if 'test' in f and 'windows' in f['test']:
+            test_data = f['test']['windows'][:]
+        else:
+            test_data = f['test'][:]
+
         logger.info(f"  Train: {train_data.shape}")
         logger.info(f"  Val: {val_data.shape}")
         logger.info(f"  Test: {test_data.shape}")
@@ -183,7 +195,8 @@ def kfold_cross_validation(data_file, n_splits=5, output_dir='models'):
     logger.info(f"\nCombined data for k-fold: {all_data.shape}")
     
     # K-Fold split
-    kfold = KFold(n_splits=n_splits, shuffle=True, random_seed=42)
+    # NOTE: sklearn.KFold uses `random_state` (not `random_seed`). Use random_state for reproducible shuffles.
+    kfold = KFold(n_splits=n_splits, shuffle=True, random_state=42)
     
     # Store results
     fold_results = []
