@@ -1,0 +1,42 @@
+{
+  "model_name": "bilstm_autoencoder_20251111_224830",
+  "timestamp": "20251111_224830",
+  "architecture": {
+    "sequence_length": 60,
+    "num_features": 16,
+    "latent_dim": 32,
+    "encoder": "BiLSTM(64) -> Dropout -> BiLSTM(32) -> Dense(latent_dim)",
+    "decoder": "RepeatVector -> BiLSTM(32) -> Dropout -> BiLSTM(64) -> Dense(num_features)"
+  },
+  "training": {
+    "epochs": 90,
+    "batch_size": 32,
+    "final_train_loss": 0.07432594895362854,
+    "final_val_loss": 0.0608174130320549,
+    "best_val_loss": 0.05624321848154068
+  },
+  "data": {
+    "train_size": 345,
+    "val_size": 50,
+    "test_size": 55
+  },
+  "threshold": {
+    "threshold": 0.17496915746117184,
+    "threshold_percentile": 95,
+    "train_errors_mean": 0.05959147832035209,
+    "train_errors_std": 0.05104130742672486,
+    "val_errors_mean": 0.0562432144566404,
+    "val_errors_std": 0.06911451666221304,
+    "test_errors_mean": 0.07320562601607722,
+    "test_errors_std": 0.07385008718712198,
+    "test_normal_rate": 96.36363636363636
+  },
+  "files": {
+    "model": "bilstm_autoencoder_20251111_224830_final.keras",
+    "best_model": "bilstm_autoencoder_20251111_224830_best.keras",
+    "threshold": "bilstm_autoencoder_20251111_224830_threshold.json",
+    "history": "bilstm_autoencoder_20251111_224830_history.json",
+    "training_plot": "bilstm_autoencoder_20251111_224830_training_history.png",
+    "error_plot": "bilstm_autoencoder_20251111_224830_reconstruction_errors.png"
+  }
+}
