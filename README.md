@@ -2,21 +2,25 @@
 
 Binary gait classification system using BiLSTM autoencoder and MediaPipe pose estimation.
 
-**Test Accuracy: 100%** (9/9 videos) | **Abnormal Detection: 100%** | **Normal Detection: 100%**
+**Real-World Accuracy: 90%** (9/10 videos) | **Abnormal Detection: 100%** | **Normal Detection: 85.7%**
 
 ---
 
 ## Overview
 
 Detects abnormal gait patterns using:
+
 - **MediaPipe** for ankle landmark extraction (2 points)
 - **BiLSTM Autoencoder** for unsupervised anomaly detection
-- **Threshold-based classification** (error < 0.251 = Normal)
+- **Threshold-based classification** (error < 0.182 = Normal)
+- **Data Augmentation** (5 techniques, 5x data expansion)
 
 **Key Results:**
-- Normal gait error: ~0.17
-- Abnormal gait error: ~0.40
-- Clear separation with no overlap
+
+- Normal gait error: ~0.13 ± 0.05
+- Abnormal gait error: ~0.26 ± 0.01
+- Clear separation with high confidence
+- Training data: 345 windows (from 32 videos + augmentation)
 
 ---
 
@@ -40,7 +44,7 @@ Results saved to `results/` folder with JSON metrics and visualizations.
 # 1. Extract ankle landmarks from videos
 python scripts/01_extract_features.py
 
-# 2. Normalize and create sliding windows
+# 2. Normalize and create sliding windows (WITH AUGMENTATION)
 python scripts/02_prepare_data.py
 
 # 3. Train BiLSTM autoencoder on normal gait
@@ -50,20 +54,29 @@ python scripts/03_train_autoencoder.py
 python scripts/04_test_inference.py
 ```
 
-**Training time:** ~20 minutes on CPU
+**Training time:** ~10 minutes on CPU (with early stopping)
+**Data augmentation:** 5 techniques (flip, rotation, noise, jitter, time scale)
 
 ---
 
 ## How It Works
 
 ```
-Video  MediaPipe (extract ankles)  Normalize  BiLSTM Autoencoder  Error
-                                                                        
-                                                    Error < 0.251  Normal
-                                                    Error  0.251  Abnormal
+Video → MediaPipe (extract ankles) → Normalize → BiLSTM Autoencoder → Error
+                                                                        ↓
+                                                    Error < 0.182 → Normal
+                                                    Error ≥ 0.182 → Abnormal
 ```
 
-Model learns normal gait patterns. High reconstruction error indicates abnormal gait.
+Model learns normal gait patterns from 345 augmented training windows. High reconstruction error indicates abnormal gait.
+
+**Data Augmentation Applied:**
+
+1. Horizontal flip (gait symmetry)
+2. Rotation ±3° (camera angles)
+3. Gaussian noise σ=0.02 (detection errors)
+4. Temporal jitter ±5 frames (phase shifts)
+5. Time scaling ±10% (walking speed)
 
 ---
 
@@ -82,6 +95,8 @@ Model learns normal gait patterns. High reconstruction error indicates abnormal 
 
 ## Documentation
 
+- **[AUGMENTATION_RESULTS.md](AUGMENTATION_RESULTS.md)** - ⭐ Data augmentation validation & model comparison
+- **[AUGMENTATION_SUMMARY.md](AUGMENTATION_SUMMARY.md)** - Augmentation implementation details
 - **[technical-details.md](technical-details.md)** - Complete system architecture, model details, feature engineering
 - **[guide-for-team.md](guide-for-team.md)** - Non-technical explanation for team members
 
@@ -90,8 +105,8 @@ Model learns normal gait patterns. High reconstruction error indicates abnormal 
 ## Requirements
 
 - Python 3.8 - 3.11
-- TensorFlow  2.10.0
-- MediaPipe  0.10.0
+- TensorFlow 2.10.0
+- MediaPipe 0.10.0
 - 4GB+ RAM (CPU only, no GPU required)
 
 See `requirements.txt` for full dependencies.
@@ -101,6 +116,7 @@ See `requirements.txt` for full dependencies.
 ## Future Work
 
 Ready for mobile integration:
+
 - Convert model to TensorFlow.js
 - Use MediaPipe JavaScript library
 - Deploy on React Native mobile app

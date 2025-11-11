@@ -377,11 +377,11 @@ def train_autoencoder(data_file, output_dir='models', epochs=100, batch_size=32,
 
 if __name__ == "__main__":
     # Configuration
-    DATA_FILE = "gpjatk_training_data.h5"
+    DATA_FILE = "data/gpjatk_training_data_16f.h5"  # 16 features (8 landmarks)
     OUTPUT_DIR = "models"
     EPOCHS = 100
     BATCH_SIZE = 32
-    LATENT_DIM = 16
+    LATENT_DIM = 32  # Increased from 16 for more features
     THRESHOLD_PERCENTILE = 95
     
     print("=" * 80)

@@ -58,24 +58,30 @@ sns.set_style("whitegrid")
 plt.rcParams['figure.figsize'] = (12, 8)
 
 
-def extract_ankle_landmarks(video_path, smoothing_window=5):
+def extract_gait_landmarks(video_path, smoothing_window=5):
     """
-    Extract ankle landmarks from a single video using MediaPipe BlazePose.
+    Extract 8 gait-related landmarks from a single video using MediaPipe BlazePose.
+    
+    Landmarks extracted (16 features total):
+        - Hip (left & right)
+        - Knee (left & right)
+        - Ankle (left & right)
+        - Foot Index (left & right)
     
     Args:
         video_path: Path to video file
         smoothing_window: Window size for smoothing (default: 5)
         
     Returns:
-        numpy array of shape (num_frames, 4) containing [left_x, left_y, right_x, right_y]
-        or None if extraction fails
+        numpy array of shape (num_frames, 16) or None if extraction fails
     """
     print(f"\n  Processing: {os.path.basename(video_path)}")
     
-    # Initialize MediaPipe Pose
+    # Initialize MediaPipe Pose with higher accuracy
     mp_pose = mp.solutions.pose
     pose = mp_pose.Pose(
         static_image_mode=False,
+        model_complexity=1,  # Use better model for accuracy
         min_detection_confidence=0.5,
         min_tracking_confidence=0.5
     )
@@ -105,17 +111,29 @@ def extract_ankle_landmarks(video_path, smoothing_window=5):
         results = pose.process(frame_rgb)
         
         if results.pose_landmarks:
-            # Extract ankle landmarks
+            # Extract all 8 landmarks (16 features)
+            left_hip = results.pose_landmarks.landmark[mp_pose.PoseLandmark.LEFT_HIP]
+            right_hip = results.pose_landmarks.landmark[mp_pose.PoseLandmark.RIGHT_HIP]
+            left_knee = results.pose_landmarks.landmark[mp_pose.PoseLandmark.LEFT_KNEE]
+            right_knee = results.pose_landmarks.landmark[mp_pose.PoseLandmark.RIGHT_KNEE]
             left_ankle = results.pose_landmarks.landmark[mp_pose.PoseLandmark.LEFT_ANKLE]
             right_ankle = results.pose_landmarks.landmark[mp_pose.PoseLandmark.RIGHT_ANKLE]
+            left_foot = results.pose_landmarks.landmark[mp_pose.PoseLandmark.LEFT_FOOT_INDEX]
+            right_foot = results.pose_landmarks.landmark[mp_pose.PoseLandmark.RIGHT_FOOT_INDEX]
             
             features.append([
+                left_hip.x, left_hip.y,
+                right_hip.x, right_hip.y,
+                left_knee.x, left_knee.y,
+                right_knee.x, right_knee.y,
                 left_ankle.x, left_ankle.y,
-                right_ankle.x, right_ankle.y
+                right_ankle.x, right_ankle.y,
+                left_foot.x, left_foot.y,
+                right_foot.x, right_foot.y
             ])
         else:
             # No detection - append NaN
-            features.append([np.nan, np.nan, np.nan, np.nan])
+            features.append([np.nan] * 16)
         
         frame_idx += 1
     
@@ -129,7 +147,7 @@ def extract_ankle_landmarks(video_path, smoothing_window=5):
     features = np.array(features)
     
     # Interpolate missing values (NaN)
-    for i in range(4):
+    for i in range(16):
         col = features[:, i]
         if np.any(np.isnan(col)):
             # Find non-NaN indices
@@ -145,7 +163,7 @@ def extract_ankle_landmarks(video_path, smoothing_window=5):
     # Apply smoothing
     if smoothing_window > 1:
         kernel = np.ones(smoothing_window) / smoothing_window
-        for i in range(4):
+        for i in range(16):
             features[:, i] = convolve1d(features[:, i], kernel, mode='nearest')
     
     print(f"    ✅ Extracted {len(features)} frames ({fps:.1f} fps)")
@@ -273,8 +291,8 @@ def test_videos(video_folder, model_path, threshold_path, training_data_path, ou
         video_path = os.path.join(video_folder, video_file)
         true_label = "Abnormal" if "abnormal" in video_file.lower() else "Normal"
         
-        # Extract features
-        features = extract_ankle_landmarks(video_path)
+        # Extract features (16 features from 8 landmarks)
+        features = extract_gait_landmarks(video_path)
         
         if features is None:
             print(f"    ⚠️ Skipping {video_file} (feature extraction failed)")
@@ -497,9 +515,27 @@ def test_videos(video_folder, model_path, threshold_path, training_data_path, ou
 if __name__ == "__main__":
     # Configuration
     VIDEO_FOLDER = "test_videos"
-    MODEL_PATH = "models/bilstm_autoencoder_20251110_163715_best.keras"  # Use best model
-    THRESHOLD_PATH = "models/bilstm_autoencoder_20251110_163715_threshold.json"
-    TRAINING_DATA_PATH = "data/gpjatk_training_data.h5"
+    
+    # ========================================
+    # 16-FEATURE MODEL (8 landmarks: Hip, Knee, Ankle, Foot)
+    # ========================================
+    MODEL_PATH = "models/bilstm_autoencoder_20251111_224830_best.keras"  # 16-feature model
+    THRESHOLD_PATH = "models/bilstm_autoencoder_20251111_224830_threshold.json"
+    TRAINING_DATA_PATH = "data/gpjatk_training_data_16f.h5"
+    
+    # ========================================
+    # OLD 4-FEATURE MODELS (Ankle only) - Commented out
+    # ========================================
+    # NEW MODEL (with augmentation): 345 training windows
+    # MODEL_PATH = "models/bilstm_autoencoder_20251111_221625_best.keras"
+    # THRESHOLD_PATH = "models/bilstm_autoencoder_20251111_221625_threshold.json"
+    # TRAINING_DATA_PATH = "data/gpjatk_training_data.h5"
+    
+    # OLD MODEL (no augmentation): 72 training windows
+    # MODEL_PATH = "models/bilstm_autoencoder_20251110_163715_best.keras"  
+    # THRESHOLD_PATH = "models/bilstm_autoencoder_20251110_163715_threshold.json"
+    # TRAINING_DATA_PATH = "data/gpjatk_training_data.h5"
+    
     OUTPUT_FOLDER = "results"
     
     # Run testing
