@@ -13,21 +13,21 @@ paths:
   # Input data
   video_folder: "GPJATK-left-to-right"
   test_videos: "test_videos"
-  
+
   # Data files
   raw_features: "data/raw/features_16landmarks.h5"
   processed_data: "data/processed/training_data_16landmarks.h5"
-  
+
   # Model files
   production_model: "models/production/best_model_16landmarks.keras"
   threshold_file: "models/production/threshold.json"
   model_output_dir: "models"
-  
+
   # Results
   results_dir: "results"
   test_results_dir: "results/test_results"
   visualizations_dir: "results/visualizations"
-  
+
   # Logs
   logs_dir: "logs"
 
@@ -43,27 +43,27 @@ feature_extraction:
     - "RIGHT_ANKLE"
     - "LEFT_FOOT_INDEX"
     - "RIGHT_FOOT_INDEX"
-  
+
   # MediaPipe settings
-  model_complexity: 1  # 0=lite, 1=full, 2=heavy
+  model_complexity: 1 # 0=lite, 1=full, 2=heavy
   min_detection_confidence: 0.5
   min_tracking_confidence: 0.5
-  smoothing_window: 5  # Frames for temporal smoothing
+  smoothing_window: 5 # Frames for temporal smoothing
 
 # Data Preparation Settings
 data_preparation:
-  window_size: 60  # Frames per window (2.4s at 25fps)
-  overlap: 0.5  # 50% overlap between windows
-  
+  window_size: 60 # Frames per window (2.4s at 25fps)
+  overlap: 0.5 # 50% overlap between windows
+
   # Train/Val/Test split
   train_ratio: 0.8
   val_ratio: 0.1
   test_ratio: 0.1
   random_seed: 42
-  
+
   # Data augmentation
   use_augmentation: true
-  augmentations_per_video: 4  # Total augmentations = 4 (original + 3 augmented)
+  augmentations_per_video: 4 # Total augmentations = 4 (original + 3 augmented)
   augmentation_types:
     - "horizontal_flip"
     - "time_scale"
@@ -72,59 +72,59 @@ data_preparation:
 # Model Architecture
 model:
   # BiLSTM layers
-  encoder_units: [64, 32]  # Two BiLSTM layers in encoder
-  decoder_units: [32, 64]  # Two BiLSTM layers in decoder
-  latent_dim: 32  # Bottleneck dimension
+  encoder_units: [64, 32] # Two BiLSTM layers in encoder
+  decoder_units: [32, 64] # Two BiLSTM layers in decoder
+  latent_dim: 32 # Bottleneck dimension
   dropout_rate: 0.2
-  
+
   # Activation
-  activation: "tanh"  # LSTM activation
+  activation: "tanh" # LSTM activation
 
 # Training Settings
 training:
   epochs: 100
   batch_size: 32
   learning_rate: 0.001
-  
+
   # Early stopping
   early_stopping:
     enabled: true
     patience: 15
     min_delta: 0.0001
     restore_best_weights: true
-  
+
   # Learning rate reduction
   reduce_lr:
     enabled: true
     factor: 0.5
     patience: 5
     min_lr: 0.00001
-  
+
   # Model checkpointing
   save_best_only: true
   save_frequency: "epoch"
 
 # Anomaly Detection Settings
 anomaly_detection:
-  threshold_percentile: 95  # Use 95th percentile of training errors
-  classification_method: "mse"  # Mean squared error
+  threshold_percentile: 95 # Use 95th percentile of training errors
+  classification_method: "mse" # Mean squared error
 
 # Inference Settings
 inference:
   # Video processing
-  skip_frames: 0  # Process every frame (0 = no skip)
-  
+  skip_frames: 0 # Process every frame (0 = no skip)
+
   # Windowing for inference
-  window_overlap: 0.5  # Same as training
-  
+  window_overlap: 0.5 # Same as training
+
   # Output
   save_detailed_results: true
   generate_visualizations: true
-  save_annotated_videos: false  # Set true to save videos with annotations
+  save_annotated_videos: false # Set true to save videos with annotations
 
 # Logging Settings
 logging:
-  console_level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  console_level: "INFO" # DEBUG, INFO, WARNING, ERROR, CRITICAL
   file_level: "DEBUG"
   format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 
@@ -132,9 +132,9 @@ logging:
 visualization:
   figure_size: [12, 8]
   dpi: 100
-  style: "whitegrid"  # seaborn style
+  style: "whitegrid" # seaborn style
   color_palette: "husl"
-  
+
   # Plot types to generate
   plots:
     - "error_distribution"
@@ -144,6 +144,6 @@ visualization:
 
 # Performance Settings
 performance:
-  use_gpu: false  # Auto-detect GPU availability
-  num_threads: 4  # CPU threads for data loading
-  memory_limit: null  # MB, null = no limit
+  use_gpu: false # Auto-detect GPU availability
+  num_threads: 4 # CPU threads for data loading
+  memory_limit: null # MB, null = no limit
