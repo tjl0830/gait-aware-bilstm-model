@@ -1,6 +1,6 @@
 # GaitAware-BiLSTM 🚶‍♂️
 
-**Production-Ready Abnormal Gait Detection System**
+## Production-Ready Abnormal Gait Detection System
 
 ## Overview
 
@@ -124,19 +124,17 @@ Input: (60 frames, 16 features)
 
 ## 📂 Project Structure
 
-```
 gaitaware-bilstm/
 ├── config/
-│   └── config.yaml          # All system parameters
+│ └── config.yaml # All system parameters
 ├── data/
-│   ├── raw/                 # Extracted features
-│   ├── processed/           # Training data
-│   └── archive/             # Old versions
-├── models/                  # Saved models
-├── results/                 # Test results and visualizations
-├── scripts/                 # Pipeline scripts
-└── README.md                # Project documentation
-```
+│ ├── raw/ # Extracted features
+│ ├── processed/ # Training data
+│ └── archive/ # Old versions
+├── models/ # Saved models
+├── results/ # Test results and visualizations
+├── scripts/ # Pipeline scripts
+└── README.md # Project documentation
 
 ## How It Works
 
