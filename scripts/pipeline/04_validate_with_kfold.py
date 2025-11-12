@@ -1,12 +1,14 @@
 """
-K-Fold Cross-Validation Training for BiLSTM Autoencoder
-========================================================
+K-Fold Cross-Validation for BiLSTM Autoencoder
+===============================================
 
-Trains the model using k-fold cross-validation to get more robust
-performance estimates with mean ± std metrics.
+Validates model robustness using k-fold cross-validation.
+Does NOT save models - only calculates statistical metrics (mean ± std).
+
+For production model training, use 03_train_model.py instead.
 
 Author: GaitAware Project
-Date: November 11, 2025
+Date: November 12, 2025
 """
 
 import os
@@ -148,14 +150,18 @@ def train_fold(fold_num, train_data, val_data, config):
     return metrics, model
 
 
-def kfold_cross_validation(data_file, n_splits=5, output_dir='models'):
+def kfold_cross_validation(data_file, n_splits=5, output_dir='results/validation'):
     """
-    Perform k-fold cross-validation training.
+    Perform k-fold cross-validation for model validation.
+    
+    Note: This script does NOT save trained models. It only calculates
+    statistical metrics to validate model robustness. For production
+    model training, use 03_train_model.py instead.
     
     Args:
         data_file: Path to HDF5 training data
         n_splits: Number of folds (default: 5)
-        output_dir: Directory to save results
+        output_dir: Directory to save validation results (default: 'results/validation')
     """
     config = get_config()
     
@@ -266,7 +272,7 @@ if __name__ == "__main__":
     # Parameters
     DATA_FILE = config.get('paths.processed_data', 'data/processed/training_data_16landmarks.h5')
     N_SPLITS = 5
-    OUTPUT_DIR = config.get('paths.model_output_dir', 'models')
+    OUTPUT_DIR = 'results/validation'  # Changed from 'models' to 'results/validation'
     
     # Check if data file exists
     if not Path(DATA_FILE).exists():
