@@ -1,0 +1,65 @@
+{
+  "validation_date": "1763115023.374561",
+  "models": {
+    "keras": "C:\\Users\\zlznspn\\Desktop\\gaitaware-bilstm\\models\\production\\best_model_16landmarks.keras",
+    "tflite": "C:\\Users\\zlznspn\\Desktop\\gaitaware-bilstm\\models\\production\\best_model_16landmarks.tflite"
+  },
+  "datasets": {
+    "train": {
+      "max_recon_diff": 7.62939453125e-06,
+      "mean_recon_diff": 2.1580517284292e-07,
+      "max_error_diff": 2.1823486781591406e-07,
+      "mean_error_diff": 1.0606599938753629e-08,
+      "error_correlation": 0.9999999999999349,
+      "keras_error_mean": 0.05959147832035209,
+      "tflite_error_mean": 0.05959148094902386
+    },
+    "val": {
+      "max_recon_diff": 7.62939453125e-06,
+      "mean_recon_diff": 2.2995952519977436e-07,
+      "max_error_diff": 3.918617274001335e-07,
+      "mean_error_diff": 2.8810887304983602e-08,
+      "error_correlation": 0.9999999999996231,
+      "keras_error_mean": 0.0562432144566404,
+      "tflite_error_mean": 0.05624322305925678
+    },
+    "test": {
+      "max_recon_diff": 2.86102294921875e-06,
+      "mean_recon_diff": 1.9632786063539243e-07,
+      "max_error_diff": 1.0954415408104268e-07,
+      "mean_error_diff": 1.5239814915264283e-08,
+      "error_correlation": 0.9999999999999635,
+      "keras_error_mean": 0.07320562601607722,
+      "tflite_error_mean": 0.07320562702190568
+    }
+  },
+  "classification": {
+    "train": {
+      "agreement_percentage": 100.0,
+      "num_disagreements": 0,
+      "keras_normal_count": 327,
+      "keras_abnormal_count": 18,
+      "tflite_normal_count": 327,
+      "tflite_abnormal_count": 18
+    },
+    "val": {
+      "agreement_percentage": 100.0,
+      "num_disagreements": 0,
+      "keras_normal_count": 46,
+      "keras_abnormal_count": 4,
+      "tflite_normal_count": 46,
+      "tflite_abnormal_count": 4
+    },
+    "test": {
+      "agreement_percentage": 100.0,
+      "num_disagreements": 0,
+      "keras_normal_count": 53,
+      "keras_abnormal_count": 2,
+      "tflite_normal_count": 53,
+      "tflite_abnormal_count": 2
+    }
+  },
+  "overall_validation": {
+    "all_datasets_passed": true
+  }
+}

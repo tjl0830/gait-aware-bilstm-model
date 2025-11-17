@@ -122,20 +122,6 @@ Input: (60 frames, 16 features)
 **Loss:** MSE (Mean Squared Error)
 **Optimizer:** Adam (LR 0.001)
 
-## 📂 Project Structure
-
-gaitaware-bilstm/
-├── config/
-│ └── config.yaml # All system parameters
-├── data/
-│ ├── raw/ # Extracted features
-│ ├── processed/ # Training data
-│ └── archive/ # Old versions
-├── models/ # Saved models
-├── results/ # Test results and visualizations
-├── scripts/ # Pipeline scripts
-└── README.md # Project documentation
-
 ## How It Works
 
 Video → MediaPipe (extract ankles) → Normalize → BiLSTM Autoencoder → Error → Classification.
