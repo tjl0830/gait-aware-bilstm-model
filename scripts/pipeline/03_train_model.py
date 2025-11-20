@@ -22,18 +22,18 @@ np.random.seed(42)
 tf.random.set_seed(42)
 
 
-def build_bilstm_autoencoder(sequence_length=60, num_features=4, latent_dim=16):
+def build_bilstm_autoencoder(sequence_length=60, num_features=16, latent_dim=32):
     """
     Build BiLSTM Encoder-Decoder Autoencoder
     
     Architecture:
-        Encoder: Input(60,4) -> BiLSTM(64) -> Dropout -> BiLSTM(32) -> Dense(latent_dim)
-        Decoder: RepeatVector -> BiLSTM(32) -> Dropout -> BiLSTM(64) -> TimeDistributed(Dense(4))
+        Encoder: Input(60,16) -> BiLSTM(64) -> Dropout -> BiLSTM(32) -> Dense(latent_dim)
+        Decoder: RepeatVector -> BiLSTM(32) -> Dropout -> BiLSTM(64) -> TimeDistributed(Dense(16))
     
     Args:
         sequence_length: Number of frames per sequence (default: 60)
-        num_features: Number of features per frame (default: 4)
-        latent_dim: Dimension of latent representation (default: 16)
+        num_features: Number of features per frame (default: 16 for 8 landmarks)
+        latent_dim: Dimension of latent representation (default: 32)
     
     Returns:
         model: Compiled Keras model
@@ -228,7 +228,7 @@ def train_autoencoder(data_file, output_dir='models', epochs=100, batch_size=32,
             verbose=1
         ),
         ModelCheckpoint(
-            filepath=str(output_path / f"{model_name}_best.keras"),
+            filepath=str(output_path / f"{model_name}_best.h5"),
             monitor='val_loss',
             save_best_only=True,
             verbose=1
@@ -287,9 +287,14 @@ def train_autoencoder(data_file, output_dir='models', epochs=100, batch_size=32,
     print("\n" + "=" * 80)
     print("Saving model and results...")
     
-    # Save final model
+    # Save final model in both formats
     model.save(output_path / f"{model_name}_final.keras")
     print(f"  ✅ Model saved to: {output_path / f'{model_name}_final.keras'}")
+    
+    # Also save as .h5 for TensorFlow.js compatibility
+    # Note: In Keras 3, just use .save() with .h5 extension
+    model.save(output_path / f"{model_name}_final.h5")
+    print(f"  ✅ Model saved to: {output_path / f'{model_name}_final.h5'} (for TFjs)")
     
     # Save threshold
     threshold_data = {
@@ -351,8 +356,9 @@ def train_autoencoder(data_file, output_dir='models', epochs=100, batch_size=32,
         },
         'threshold': threshold_data,
         'files': {
-            'model': f"{model_name}_final.keras",
-            'best_model': f"{model_name}_best.keras",
+            'model_keras': f"{model_name}_final.keras",
+            'model_h5': f"{model_name}_final.h5",
+            'best_model': f"{model_name}_best.h5",
             'threshold': f"{model_name}_threshold.json",
             'history': f"{model_name}_history.json",
             'training_plot': f"{model_name}_training_history.png",

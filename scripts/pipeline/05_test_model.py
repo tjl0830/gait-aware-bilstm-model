@@ -519,8 +519,9 @@ if __name__ == "__main__":
     # ========================================
     # PRODUCTION MODEL (16 features: 8 landmarks)
     # ========================================
-    MODEL_PATH = "models/production/best_model_16landmarks.keras"
-    THRESHOLD_PATH = "models/production/threshold.json"
+    # Use the latest trained model (use .keras format for Keras 3.x compatibility)
+    MODEL_PATH = "models/bilstm_autoencoder_20251120_204203_final.keras"
+    THRESHOLD_PATH = "models/bilstm_autoencoder_20251120_204203_threshold.json"
     TRAINING_DATA_PATH = "data/processed/training_data_16landmarks.h5"
     
     # ========================================

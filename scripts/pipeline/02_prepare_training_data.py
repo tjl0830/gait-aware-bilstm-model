@@ -29,7 +29,7 @@ def normalize_features(features):
     - Divide by std to normalize scale
     
     Args:
-        features: numpy array of shape (num_frames, 4)
+        features: numpy array of shape (num_frames, num_features)
     
     Returns:
         normalized_features: numpy array of same shape
@@ -52,14 +52,15 @@ def create_sliding_windows(features, window_size=60, overlap=0.5):
     Create sliding windows from feature sequence
     
     Args:
-        features: numpy array of shape (num_frames, 4)
+        features: numpy array of shape (num_frames, num_features)
         window_size: Number of frames per window
         overlap: Overlap ratio (0.0 to 1.0)
     
     Returns:
-        windows: numpy array of shape (num_windows, window_size, 4)
+        windows: numpy array of shape (num_windows, window_size, num_features)
     """
     num_frames = len(features)
+    num_features = features.shape[1]
     step_size = int(window_size * (1 - overlap))
     
     windows = []
@@ -67,7 +68,7 @@ def create_sliding_windows(features, window_size=60, overlap=0.5):
         window = features[start_idx:start_idx + window_size]
         windows.append(window)
     
-    return np.array(windows) if windows else np.empty((0, window_size, 4))
+    return np.array(windows) if windows else np.empty((0, window_size, num_features))
 
 
 def prepare_training_data(input_file, output_file, window_size=60, overlap=0.5, 
