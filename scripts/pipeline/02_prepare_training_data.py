@@ -22,29 +22,36 @@ from utils.augmentation import augment_training_data
 
 def normalize_features(features):
     """
-    Normalize features to be invariant to position and scale
+    Z-score normalization per video (per-feature standardization).
     
-    Strategy:
-    - Subtract mean to center at origin
-    - Divide by std to normalize scale
+    Normalizes each feature (x, y coordinate) independently using:
+    normalized = (value - mean) / std
+    
+    This preserves gait abnormalities while removing scale differences.
+    
+    Features layout (16 total):
+    [left_hip_x, left_hip_y, right_hip_x, right_hip_y,
+     left_knee_x, left_knee_y, right_knee_x, right_knee_y,
+     left_ankle_x, left_ankle_y, right_ankle_x, right_ankle_y,
+     left_foot_x, left_foot_y, right_foot_x, right_foot_y]
     
     Args:
-        features: numpy array of shape (num_frames, num_features)
+        features: numpy array of shape (num_frames, 16)
     
     Returns:
         normalized_features: numpy array of same shape
-        mean: mean values for denormalization
-        std: std values for denormalization
     """
+    # Calculate mean and std for each feature across all frames
     mean = np.mean(features, axis=0)
     std = np.std(features, axis=0)
     
     # Avoid division by zero
     std[std == 0] = 1.0
     
+    # Z-score normalization
     normalized = (features - mean) / std
     
-    return normalized, mean, std
+    return normalized
 
 
 def create_sliding_windows(features, window_size=60, overlap=0.5):
@@ -194,7 +201,7 @@ def prepare_training_data(input_file, output_file, window_size=60, overlap=0.5,
             num_features = features.shape[1]  # Get feature dimension dynamically
             
             # Normalize features
-            normalized_features, _, _ = normalize_features(features)
+            normalized_features = normalize_features(features)
             
             # Create sliding windows
             windows = create_sliding_windows(normalized_features, window_size, overlap)

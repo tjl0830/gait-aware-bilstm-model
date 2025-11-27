@@ -1,0 +1,31 @@
+{
+  "threshold": 0.15030535845147544,
+  "threshold_percentile": 85,
+  "train_errors_mean": 0.07570286660621625,
+  "train_errors_std": 0.07731561288932046,
+  "val_errors_mean": 0.07314975493987587,
+  "val_errors_std": 0.11057499379706742,
+  "test_errors_mean": 0.07355376851084588,
+  "test_errors_std": 0.057308149406363626,
+  "test_normal_rate": 94.54545454545455,
+  "keypoint_thresholds": {
+    "left_hip": 0.1636431746147076,
+    "right_hip": 0.1716012622473316,
+    "left_knee": 0.14184670315834708,
+    "right_knee": 0.13789030962565793,
+    "left_ankle": 0.15228380556054244,
+    "right_ankle": 0.14386916008134018,
+    "left_foot": 0.13169476475984218,
+    "right_foot": 0.13187052241146055
+  },
+  "keypoint_names": [
+    "left_hip",
+    "right_hip",
+    "left_knee",
+    "right_knee",
+    "left_ankle",
+    "right_ankle",
+    "left_foot",
+    "right_foot"
+  ]
+}

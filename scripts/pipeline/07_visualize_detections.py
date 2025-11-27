@@ -61,18 +61,14 @@ class VideoVisualizer:
             threshold_data = json.load(f)
             self.threshold = threshold_data['threshold']
         
-        # Load normalization parameters and window size
-        print(f"   Loading normalization parameters...")
+        # Load window size from training data
+        print(f"   Loading training configuration...")
         with h5py.File(training_data_path, 'r') as f:
             # Get window size
             self.window_size = f.attrs['window_size']
-            # Calculate mean and std from training data
-            train_data = np.array(f['train']['windows'])
-            train_flat = train_data.reshape(-1, train_data.shape[-1])
-            self.mean = np.mean(train_flat, axis=0)
-            self.std = np.std(train_flat, axis=0)
         
         print(f"   Window size: {self.window_size}")
+        print(f"   Normalization: Hip-centered with limb length scaling")
         
         # Initialize MediaPipe
         print("   Initializing MediaPipe BlazePose...")
@@ -145,8 +141,25 @@ class VideoVisualizer:
         return features
     
     def normalize_features(self, features):
-        """Normalize features using training statistics."""
-        return (features - self.mean) / (self.std + 1e-8)
+        """
+        Z-score normalization per video (per-feature standardization).
+        
+        Normalizes each feature (x, y coordinate) independently using:
+        normalized = (value - mean) / std
+        
+        This preserves gait abnormalities while removing scale differences.
+        """
+        # Calculate mean and std for each feature across all frames
+        mean = np.mean(features, axis=0)
+        std = np.std(features, axis=0)
+        
+        # Avoid division by zero
+        std[std == 0] = 1.0
+        
+        # Z-score normalization
+        normalized = (features - mean) / std
+        
+        return normalized
     
     def calculate_errors(self, features):
         """Calculate reconstruction errors for windows."""

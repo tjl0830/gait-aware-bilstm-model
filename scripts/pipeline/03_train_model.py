@@ -104,11 +104,24 @@ def calculate_reconstruction_errors(model, data):
         data: Input data of shape (num_samples, sequence_length, num_features)
     
     Returns:
-        errors: Array of reconstruction errors (one per sample)
+        global_errors: Array of global reconstruction errors (one per sample)
+        keypoint_errors: Array of per-keypoint errors (num_samples, 8 keypoints)
     """
     reconstructed = model.predict(data, verbose=0)
-    mse = np.mean(np.square(data - reconstructed), axis=(1, 2))
-    return mse
+    
+    # Global error (average across all features and timesteps)
+    global_mse = np.mean(np.square(data - reconstructed), axis=(1, 2))
+    
+    # Per-keypoint errors (8 keypoints, 2 features each)
+    # Shape: (num_samples, sequence_length, 16) -> (num_samples, 8)
+    keypoint_errors = np.zeros((data.shape[0], 8))
+    for i in range(8):
+        keypoint_idx = i * 2
+        keypoint_data = data[:, :, keypoint_idx:keypoint_idx+2]
+        keypoint_recon = reconstructed[:, :, keypoint_idx:keypoint_idx+2]
+        keypoint_errors[:, i] = np.mean(np.square(keypoint_data - keypoint_recon), axis=(1, 2))
+    
+    return global_mse, keypoint_errors
 
 
 def plot_training_history(history, output_path='training_history.png'):
@@ -223,7 +236,7 @@ def train_autoencoder(data_file, output_dir='models', epochs=100, batch_size=32,
     callbacks = [
         EarlyStopping(
             monitor='val_loss',
-            patience=15,
+            patience=10,
             restore_best_weights=True,
             verbose=1
         ),
@@ -264,22 +277,32 @@ def train_autoencoder(data_file, output_dir='models', epochs=100, batch_size=32,
     print("\n" + "=" * 80)
     print("Calculating reconstruction errors...")
     
-    train_errors = calculate_reconstruction_errors(model, train_data)
-    val_errors = calculate_reconstruction_errors(model, val_data)
-    test_errors = calculate_reconstruction_errors(model, test_data)
+    train_errors, train_keypoint_errors = calculate_reconstruction_errors(model, train_data)
+    val_errors, val_keypoint_errors = calculate_reconstruction_errors(model, val_data)
+    test_errors, test_keypoint_errors = calculate_reconstruction_errors(model, test_data)
     
-    # Calculate threshold (95th percentile of training errors)
+    # Calculate global threshold (95th percentile of training errors)
     threshold = np.percentile(train_errors, threshold_percentile)
     
-    print(f"\n  Train errors - Mean: {np.mean(train_errors):.6f}, Std: {np.std(train_errors):.6f}")
-    print(f"  Val errors   - Mean: {np.mean(val_errors):.6f}, Std: {np.std(val_errors):.6f}")
-    print(f"  Test errors  - Mean: {np.mean(test_errors):.6f}, Std: {np.std(test_errors):.6f}")
-    print(f"\n  Threshold ({threshold_percentile}th percentile): {threshold:.6f}")
+    # Calculate per-keypoint thresholds
+    keypoint_names = ['left_hip', 'right_hip', 'left_knee', 'right_knee', 
+                     'left_ankle', 'right_ankle', 'left_foot', 'right_foot']
+    keypoint_thresholds = np.percentile(train_keypoint_errors, threshold_percentile, axis=0)
+    
+    print(f"\n  Global Errors:")
+    print(f"    Train - Mean: {np.mean(train_errors):.6f}, Std: {np.std(train_errors):.6f}")
+    print(f"    Val   - Mean: {np.mean(val_errors):.6f}, Std: {np.std(val_errors):.6f}")
+    print(f"    Test  - Mean: {np.mean(test_errors):.6f}, Std: {np.std(test_errors):.6f}")
+    print(f"\n  Global Threshold ({threshold_percentile}th percentile): {threshold:.6f}")
+    
+    print(f"\n  Per-Keypoint Thresholds ({threshold_percentile}th percentile):")
+    for i, name in enumerate(keypoint_names):
+        print(f"    {name:12s}: {keypoint_thresholds[i]:.6f}")
     
     # Classification on test set (should all be normal)
     test_predictions = test_errors < threshold
     normal_rate = np.mean(test_predictions) * 100
-    print(f"\n  Test set classification:")
+    print(f"\n  Test set classification (global threshold):")
     print(f"    Normal: {np.sum(test_predictions)}/{len(test_predictions)} ({normal_rate:.1f}%)")
     print(f"    Abnormal: {len(test_predictions) - np.sum(test_predictions)}/{len(test_predictions)} ({100-normal_rate:.1f}%)")
     
@@ -306,7 +329,11 @@ def train_autoencoder(data_file, output_dir='models', epochs=100, batch_size=32,
         'val_errors_std': float(np.std(val_errors)),
         'test_errors_mean': float(np.mean(test_errors)),
         'test_errors_std': float(np.std(test_errors)),
-        'test_normal_rate': float(normal_rate)
+        'test_normal_rate': float(normal_rate),
+        'keypoint_thresholds': {
+            name: float(thresh) for name, thresh in zip(keypoint_names, keypoint_thresholds)
+        },
+        'keypoint_names': keypoint_names
     }
     
     with open(output_path / f"{model_name}_threshold.json", 'w') as f:
@@ -388,7 +415,7 @@ if __name__ == "__main__":
     EPOCHS = 100
     BATCH_SIZE = 32
     LATENT_DIM = 32  # Increased from 16 for more features
-    THRESHOLD_PERCENTILE = 95
+    THRESHOLD_PERCENTILE = 85  # Lowered from 95 for more sensitive detection
     
     print("=" * 80)
     print("BiLSTM Autoencoder Training - Normal Gait Pattern Learning")

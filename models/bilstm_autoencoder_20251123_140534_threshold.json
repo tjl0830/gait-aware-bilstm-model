@@ -1,0 +1,11 @@
+{
+  "threshold": 0.10495948316806517,
+  "threshold_percentile": 95,
+  "train_errors_mean": 0.04532486919199436,
+  "train_errors_std": 0.024522266110944074,
+  "val_errors_mean": 0.041761835487276404,
+  "val_errors_std": 0.014990320771452448,
+  "test_errors_mean": 0.06151217632582842,
+  "test_errors_std": 0.026877084717095434,
+  "test_normal_rate": 83.63636363636363
+}

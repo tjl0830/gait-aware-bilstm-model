@@ -1,0 +1,998 @@
+{
+  "timestamp": "20251123_150029",
+  "model_path": "models/bilstm_autoencoder_20251123_143722_final.keras",
+  "threshold": 0.6498157493486293,
+  "total_videos": 12,
+  "correct_predictions": 10,
+  "accuracy": 83.33333333333334,
+  "normal_accuracy": 100.0,
+  "abnormal_accuracy": 33.33333333333333,
+  "results": [
+    {
+      "filename": "VID_20251120_140131.mp4",
+      "true_label": "Normal",
+      "predicted_label": "Normal",
+      "predicted_label_keypoint": "Normal",
+      "is_correct": true,
+      "is_correct_keypoint": true,
+      "num_frames": 102,
+      "num_windows": 2,
+      "mean_error": 0.4011587301055535,
+      "max_error": 0.4804394314571985,
+      "min_error": 0.3218780287539085,
+      "std_error": 0.079280701351645,
+      "abnormal_windows": 0,
+      "normal_windows": 2,
+      "abnormal_percentage": 0.0,
+      "all_errors": [
+        0.4804394314571985,
+        0.3218780287539085
+      ],
+      "keypoint_errors": {
+        "left_hip": {
+          "mean_error": 0.5995726477760281,
+          "std_error": 0.11179567788438916,
+          "max_error": 0.7113683256604173,
+          "threshold": 0.5543604445155327,
+          "is_abnormal": true
+        },
+        "right_hip": {
+          "mean_error": 0.653048293569797,
+          "std_error": 0.13669922455896583,
+          "max_error": 0.7897475181287628,
+          "threshold": 0.6172293541221003,
+          "is_abnormal": true
+        },
+        "left_knee": {
+          "mean_error": 0.26031850418635016,
+          "std_error": 0.07695313583048798,
+          "max_error": 0.3372716400168381,
+          "threshold": 0.5403470171983461,
+          "is_abnormal": false
+        },
+        "right_knee": {
+          "mean_error": 0.3056527643260551,
+          "std_error": 0.09995296450933383,
+          "max_error": 0.4056057288353889,
+          "threshold": 0.5625000450807769,
+          "is_abnormal": false
+        },
+        "left_ankle": {
+          "mean_error": 0.40237534774911776,
+          "std_error": 0.017173789784087762,
+          "max_error": 0.41954913753320555,
+          "threshold": 0.5979195635077637,
+          "is_abnormal": false
+        },
+        "right_ankle": {
+          "mean_error": 0.39772588228984596,
+          "std_error": 0.013012379434745092,
+          "max_error": 0.41073826172459105,
+          "threshold": 0.6394362561662352,
+          "is_abnormal": false
+        },
+        "left_foot": {
+          "mean_error": 0.2946116658300148,
+          "std_error": 0.032585808346863476,
+          "max_error": 0.3271974741768783,
+          "threshold": 0.5445324308178958,
+          "is_abnormal": false
+        },
+        "right_foot": {
+          "mean_error": 0.29596473511721905,
+          "std_error": 0.18042021003246264,
+          "max_error": 0.47638494514968166,
+          "threshold": 0.6486219410648343,
+          "is_abnormal": false
+        }
+      }
+    },
+    {
+      "filename": "VID_20251122_182938.mp4",
+      "true_label": "Normal",
+      "predicted_label": "Normal",
+      "predicted_label_keypoint": "Abnormal",
+      "is_correct": true,
+      "is_correct_keypoint": false,
+      "num_frames": 79,
+      "num_windows": 1,
+      "mean_error": 0.5513117035986497,
+      "max_error": 0.5513117035986497,
+      "min_error": 0.5513117035986497,
+      "std_error": 0.0,
+      "abnormal_windows": 0,
+      "normal_windows": 1,
+      "abnormal_percentage": 0.0,
+      "all_errors": [
+        0.5513117035986497
+      ],
+      "keypoint_errors": {
+        "left_hip": {
+          "mean_error": 0.4865421396247895,
+          "std_error": 0.0,
+          "max_error": 0.4865421396247895,
+          "threshold": 0.5543604445155327,
+          "is_abnormal": false
+        },
+        "right_hip": {
+          "mean_error": 0.5015180229328329,
+          "std_error": 0.0,
+          "max_error": 0.5015180229328329,
+          "threshold": 0.6172293541221003,
+          "is_abnormal": false
+        },
+        "left_knee": {
+          "mean_error": 0.5621808823806664,
+          "std_error": 0.0,
+          "max_error": 0.5621808823806664,
+          "threshold": 0.5403470171983461,
+          "is_abnormal": true
+        },
+        "right_knee": {
+          "mean_error": 0.5787672972475816,
+          "std_error": 0.0,
+          "max_error": 0.5787672972475816,
+          "threshold": 0.5625000450807769,
+          "is_abnormal": true
+        },
+        "left_ankle": {
+          "mean_error": 0.5986937675466149,
+          "std_error": 0.0,
+          "max_error": 0.5986937675466149,
+          "threshold": 0.5979195635077637,
+          "is_abnormal": true
+        },
+        "right_ankle": {
+          "mean_error": 0.4607302198299941,
+          "std_error": 0.0,
+          "max_error": 0.4607302198299941,
+          "threshold": 0.6394362561662352,
+          "is_abnormal": false
+        },
+        "left_foot": {
+          "mean_error": 0.57975409451657,
+          "std_error": 0.0,
+          "max_error": 0.57975409451657,
+          "threshold": 0.5445324308178958,
+          "is_abnormal": true
+        },
+        "right_foot": {
+          "mean_error": 0.6423072047101487,
+          "std_error": 0.0,
+          "max_error": 0.6423072047101487,
+          "threshold": 0.6486219410648343,
+          "is_abnormal": false
+        }
+      }
+    },
+    {
+      "filename": "clip_abnormal_1.mp4",
+      "true_label": "Abnormal",
+      "predicted_label": "Normal",
+      "predicted_label_keypoint": "Abnormal",
+      "is_correct": false,
+      "is_correct_keypoint": true,
+      "num_frames": 299,
+      "num_windows": 8,
+      "mean_error": 0.5189446301338746,
+      "max_error": 0.688053907643179,
+      "min_error": 0.31566285632412167,
+      "std_error": 0.11659268151983564,
+      "abnormal_windows": 2,
+      "normal_windows": 6,
+      "abnormal_percentage": 25.0,
+      "all_errors": [
+        0.688053907643179,
+        0.6856760842798327,
+        0.5194527919420061,
+        0.31566285632412167,
+        0.48084412935312826,
+        0.43015279010076196,
+        0.5447973579892254,
+        0.4869171234387417
+      ],
+      "keypoint_errors": {
+        "left_hip": {
+          "mean_error": 0.5543159666914852,
+          "std_error": 0.22195240537573482,
+          "max_error": 0.9200933745024068,
+          "threshold": 0.5543604445155327,
+          "is_abnormal": false
+        },
+        "right_hip": {
+          "mean_error": 0.5438569330366451,
+          "std_error": 0.2510019772024491,
+          "max_error": 0.9604167688516102,
+          "threshold": 0.6172293541221003,
+          "is_abnormal": false
+        },
+        "left_knee": {
+          "mean_error": 0.5724445150004093,
+          "std_error": 0.22627697673650163,
+          "max_error": 0.9355903653829377,
+          "threshold": 0.5403470171983461,
+          "is_abnormal": true
+        },
+        "right_knee": {
+          "mean_error": 0.5661659976704251,
+          "std_error": 0.21660007369282042,
+          "max_error": 0.8690201343543565,
+          "threshold": 0.5625000450807769,
+          "is_abnormal": true
+        },
+        "left_ankle": {
+          "mean_error": 0.5217052225959133,
+          "std_error": 0.21523336859624106,
+          "max_error": 0.9161196634711516,
+          "threshold": 0.5979195635077637,
+          "is_abnormal": false
+        },
+        "right_ankle": {
+          "mean_error": 0.4724274426496893,
+          "std_error": 0.1743057603856121,
+          "max_error": 0.7381147459253996,
+          "threshold": 0.6394362561662352,
+          "is_abnormal": false
+        },
+        "left_foot": {
+          "mean_error": 0.4715955945752083,
+          "std_error": 0.25789258399251735,
+          "max_error": 1.0467315670757829,
+          "threshold": 0.5445324308178958,
+          "is_abnormal": false
+        },
+        "right_foot": {
+          "mean_error": 0.4490453688512213,
+          "std_error": 0.14903896207454145,
+          "max_error": 0.7052155359284495,
+          "threshold": 0.6486219410648343,
+          "is_abnormal": false
+        }
+      }
+    },
+    {
+      "filename": "clip_abnormal_2.mp4",
+      "true_label": "Abnormal",
+      "predicted_label": "Normal",
+      "predicted_label_keypoint": "Abnormal",
+      "is_correct": false,
+      "is_correct_keypoint": true,
+      "num_frames": 600,
+      "num_windows": 19,
+      "mean_error": 0.5093406062700613,
+      "max_error": 0.8837887822100832,
+      "min_error": 0.2931865695144607,
+      "std_error": 0.1485441109270273,
+      "abnormal_windows": 2,
+      "normal_windows": 17,
+      "abnormal_percentage": 10.526315789473683,
+      "all_errors": [
+        0.5962678742772276,
+        0.5620448207753465,
+        0.6133780935279316,
+        0.5597018621068427,
+        0.3959285680441698,
+        0.3380406499218369,
+        0.4379712383291788,
+        0.3619911958227559,
+        0.2931865695144607,
+        0.3266919552859798,
+        0.40026573081991806,
+        0.49638046477339254,
+        0.41448519086527746,
+        0.7163293693992924,
+        0.8837887822100832,
+        0.4303520396214299,
+        0.5978966712635034,
+        0.6057189984989824,
+        0.647051444073554
+      ],
+      "keypoint_errors": {
+        "left_hip": {
+          "mean_error": 0.4272627751895075,
+          "std_error": 0.1956873122060694,
+          "max_error": 0.8343018504715899,
+          "threshold": 0.5543604445155327,
+          "is_abnormal": false
+        },
+        "right_hip": {
+          "mean_error": 0.4251457838561043,
+          "std_error": 0.20218275322139517,
+          "max_error": 0.823896365802658,
+          "threshold": 0.6172293541221003,
+          "is_abnormal": false
+        },
+        "left_knee": {
+          "mean_error": 0.4864986018315299,
+          "std_error": 0.19864757539946398,
+          "max_error": 1.1191184517589325,
+          "threshold": 0.5403470171983461,
+          "is_abnormal": false
+        },
+        "right_knee": {
+          "mean_error": 0.4652940754011122,
+          "std_error": 0.23649707629687483,
+          "max_error": 0.9417787899871491,
+          "threshold": 0.5625000450807769,
+          "is_abnormal": false
+        },
+        "left_ankle": {
+          "mean_error": 0.6338038541349905,
+          "std_error": 0.24170533124459834,
+          "max_error": 1.2001371650721462,
+          "threshold": 0.5979195635077637,
+          "is_abnormal": true
+        },
+        "right_ankle": {
+          "mean_error": 0.545227296967625,
+          "std_error": 0.27273894805076915,
+          "max_error": 1.2571519144361512,
+          "threshold": 0.6394362561662352,
+          "is_abnormal": false
+        },
+        "left_foot": {
+          "mean_error": 0.5829037033029764,
+          "std_error": 0.24767328233888236,
+          "max_error": 1.1395412131539804,
+          "threshold": 0.5445324308178958,
+          "is_abnormal": true
+        },
+        "right_foot": {
+          "mean_error": 0.5085887594766443,
+          "std_error": 0.25690432415768444,
+          "max_error": 1.1496438791454002,
+          "threshold": 0.6486219410648343,
+          "is_abnormal": false
+        }
+      }
+    },
+    {
+      "filename": "clip_abnormal_3.mp4",
+      "true_label": "Abnormal",
+      "predicted_label": "Abnormal",
+      "predicted_label_keypoint": "Abnormal",
+      "is_correct": true,
+      "is_correct_keypoint": true,
+      "num_frames": 259,
+      "num_windows": 7,
+      "mean_error": 0.742677024024425,
+      "max_error": 1.336939779369536,
+      "min_error": 0.4158926285624337,
+      "std_error": 0.3019789966687307,
+      "abnormal_windows": 4,
+      "normal_windows": 3,
+      "abnormal_percentage": 57.14285714285714,
+      "all_errors": [
+        0.9941216495340874,
+        1.336939779369536,
+        0.4158926285624337,
+        0.49929044717431226,
+        0.5097130222204428,
+        0.7409238818943291,
+        0.7018577594158334
+      ],
+      "keypoint_errors": {
+        "left_hip": {
+          "mean_error": 0.5463574198650065,
+          "std_error": 0.25901773951920404,
+          "max_error": 0.9577597188447352,
+          "threshold": 0.5543604445155327,
+          "is_abnormal": false
+        },
+        "right_hip": {
+          "mean_error": 0.5909477475143795,
+          "std_error": 0.2506423992081825,
+          "max_error": 0.9892071878335659,
+          "threshold": 0.6172293541221003,
+          "is_abnormal": false
+        },
+        "left_knee": {
+          "mean_error": 0.6644202318083364,
+          "std_error": 0.38320742701778515,
+          "max_error": 1.4411383067895187,
+          "threshold": 0.5403470171983461,
+          "is_abnormal": true
+        },
+        "right_knee": {
+          "mean_error": 0.6139520789061053,
+          "std_error": 0.31267446593183035,
+          "max_error": 1.103728685320896,
+          "threshold": 0.5625000450807769,
+          "is_abnormal": true
+        },
+        "left_ankle": {
+          "mean_error": 0.8318822311850526,
+          "std_error": 0.45399577587306605,
+          "max_error": 1.7271404885280466,
+          "threshold": 0.5979195635077637,
+          "is_abnormal": true
+        },
+        "right_ankle": {
+          "mean_error": 0.9148052440440189,
+          "std_error": 0.3347122507468096,
+          "max_error": 1.3556383548025874,
+          "threshold": 0.6394362561662352,
+          "is_abnormal": true
+        },
+        "left_foot": {
+          "mean_error": 0.9446454792612781,
+          "std_error": 0.5319923431030289,
+          "max_error": 2.0210241317814823,
+          "threshold": 0.5445324308178958,
+          "is_abnormal": true
+        },
+        "right_foot": {
+          "mean_error": 0.8344057596112222,
+          "std_error": 0.23211352552773754,
+          "max_error": 1.1460863473559078,
+          "threshold": 0.6486219410648343,
+          "is_abnormal": true
+        }
+      }
+    },
+    {
+      "filename": "clip_normal_1.avi",
+      "true_label": "Normal",
+      "predicted_label": "Normal",
+      "predicted_label_keypoint": "Normal",
+      "is_correct": true,
+      "is_correct_keypoint": true,
+      "num_frames": 125,
+      "num_windows": 3,
+      "mean_error": 0.473199695847178,
+      "max_error": 0.4982973068161087,
+      "min_error": 0.4462593098735625,
+      "std_error": 0.021284347084755816,
+      "abnormal_windows": 0,
+      "normal_windows": 3,
+      "abnormal_percentage": 0.0,
+      "all_errors": [
+        0.4982973068161087,
+        0.4462593098735625,
+        0.47504247085186296
+      ],
+      "keypoint_errors": {
+        "left_hip": {
+          "mean_error": 0.3664668302904264,
+          "std_error": 0.12737331046702857,
+          "max_error": 0.535835932191145,
+          "threshold": 0.5543604445155327,
+          "is_abnormal": false
+        },
+        "right_hip": {
+          "mean_error": 0.4062379238929566,
+          "std_error": 0.17900024868798164,
+          "max_error": 0.6590695843755557,
+          "threshold": 0.6172293541221003,
+          "is_abnormal": false
+        },
+        "left_knee": {
+          "mean_error": 0.4046701639505892,
+          "std_error": 0.1018557044429214,
+          "max_error": 0.5329516265293354,
+          "threshold": 0.5403470171983461,
+          "is_abnormal": false
+        },
+        "right_knee": {
+          "mean_error": 0.5356792166831461,
+          "std_error": 0.22258421936681672,
+          "max_error": 0.7997751941643061,
+          "threshold": 0.5625000450807769,
+          "is_abnormal": false
+        },
+        "left_ankle": {
+          "mean_error": 0.5774186073943391,
+          "std_error": 0.16004166956850352,
+          "max_error": 0.7395770782565602,
+          "threshold": 0.5979195635077637,
+          "is_abnormal": false
+        },
+        "right_ankle": {
+          "mean_error": 0.47770943730097665,
+          "std_error": 0.033028501845132646,
+          "max_error": 0.5027913204068676,
+          "threshold": 0.6394362561662352,
+          "is_abnormal": false
+        },
+        "left_foot": {
+          "mean_error": 0.40077093828080684,
+          "std_error": 0.11686383203536692,
+          "max_error": 0.5633281782188955,
+          "threshold": 0.5445324308178958,
+          "is_abnormal": false
+        },
+        "right_foot": {
+          "mean_error": 0.6166444489841839,
+          "std_error": 0.09601318706086778,
+          "max_error": 0.750645524879746,
+          "threshold": 0.6486219410648343,
+          "is_abnormal": false
+        }
+      }
+    },
+    {
+      "filename": "clip_normal_2.avi",
+      "true_label": "Normal",
+      "predicted_label": "Normal",
+      "predicted_label_keypoint": "Normal",
+      "is_correct": true,
+      "is_correct_keypoint": true,
+      "num_frames": 150,
+      "num_windows": 4,
+      "mean_error": 0.45722350513945853,
+      "max_error": 0.5515662282348079,
+      "min_error": 0.37944103295305226,
+      "std_error": 0.07433455598562053,
+      "abnormal_windows": 0,
+      "normal_windows": 4,
+      "abnormal_percentage": 0.0,
+      "all_errors": [
+        0.38972040475650593,
+        0.5515662282348079,
+        0.508166354613468,
+        0.37944103295305226
+      ],
+      "keypoint_errors": {
+        "left_hip": {
+          "mean_error": 0.3923013276138062,
+          "std_error": 0.16638745442722203,
+          "max_error": 0.6209479846323025,
+          "threshold": 0.5543604445155327,
+          "is_abnormal": false
+        },
+        "right_hip": {
+          "mean_error": 0.4545360931800432,
+          "std_error": 0.13418919401037127,
+          "max_error": 0.6256278027875017,
+          "threshold": 0.6172293541221003,
+          "is_abnormal": false
+        },
+        "left_knee": {
+          "mean_error": 0.33244694651766554,
+          "std_error": 0.10659941923822813,
+          "max_error": 0.47897201436447473,
+          "threshold": 0.5403470171983461,
+          "is_abnormal": false
+        },
+        "right_knee": {
+          "mean_error": 0.47505037882169404,
+          "std_error": 0.10355033768463778,
+          "max_error": 0.6068750980492266,
+          "threshold": 0.5625000450807769,
+          "is_abnormal": false
+        },
+        "left_ankle": {
+          "mean_error": 0.5128941651212486,
+          "std_error": 0.08479992173990951,
+          "max_error": 0.6448074468945585,
+          "threshold": 0.5979195635077637,
+          "is_abnormal": false
+        },
+        "right_ankle": {
+          "mean_error": 0.5962348120153171,
+          "std_error": 0.09858779533738474,
+          "max_error": 0.7390733429540949,
+          "threshold": 0.6394362561662352,
+          "is_abnormal": false
+        },
+        "left_foot": {
+          "mean_error": 0.3945196859739289,
+          "std_error": 0.1416585663652471,
+          "max_error": 0.5420028032046,
+          "threshold": 0.5445324308178958,
+          "is_abnormal": false
+        },
+        "right_foot": {
+          "mean_error": 0.4998046318719649,
+          "std_error": 0.1664994856861528,
+          "max_error": 0.7065774479442513,
+          "threshold": 0.6486219410648343,
+          "is_abnormal": false
+        }
+      }
+    },
+    {
+      "filename": "clip_normal_3.avi",
+      "true_label": "Normal",
+      "predicted_label": "Normal",
+      "predicted_label_keypoint": "Normal",
+      "is_correct": true,
+      "is_correct_keypoint": true,
+      "num_frames": 120,
+      "num_windows": 3,
+      "mean_error": 0.49113867636401615,
+      "max_error": 0.5693914357476288,
+      "min_error": 0.4035881239211809,
+      "std_error": 0.06800745679695074,
+      "abnormal_windows": 0,
+      "normal_windows": 3,
+      "abnormal_percentage": 0.0,
+      "all_errors": [
+        0.5693914357476288,
+        0.5004364694232386,
+        0.4035881239211809
+      ],
+      "keypoint_errors": {
+        "left_hip": {
+          "mean_error": 0.4746597449002686,
+          "std_error": 0.0934312965026445,
+          "max_error": 0.5705082029375674,
+          "threshold": 0.5543604445155327,
+          "is_abnormal": false
+        },
+        "right_hip": {
+          "mean_error": 0.5635009449505554,
+          "std_error": 0.13168971392547169,
+          "max_error": 0.699428792410754,
+          "threshold": 0.6172293541221003,
+          "is_abnormal": false
+        },
+        "left_knee": {
+          "mean_error": 0.5075962194248658,
+          "std_error": 0.09769646541231218,
+          "max_error": 0.5847883303166895,
+          "threshold": 0.5403470171983461,
+          "is_abnormal": false
+        },
+        "right_knee": {
+          "mean_error": 0.42627354403684503,
+          "std_error": 0.2948888793347077,
+          "max_error": 0.8360756976019208,
+          "threshold": 0.5625000450807769,
+          "is_abnormal": false
+        },
+        "left_ankle": {
+          "mean_error": 0.5070732889713822,
+          "std_error": 0.14516960734806247,
+          "max_error": 0.6963103666827549,
+          "threshold": 0.5979195635077637,
+          "is_abnormal": false
+        },
+        "right_ankle": {
+          "mean_error": 0.5003833153880773,
+          "std_error": 0.0803720467604589,
+          "max_error": 0.5946671354676428,
+          "threshold": 0.6394362561662352,
+          "is_abnormal": false
+        },
+        "left_foot": {
+          "mean_error": 0.4486920801065386,
+          "std_error": 0.1947979215076948,
+          "max_error": 0.6964470083269644,
+          "threshold": 0.5445324308178958,
+          "is_abnormal": false
+        },
+        "right_foot": {
+          "mean_error": 0.5009302731335955,
+          "std_error": 0.13352784984349797,
+          "max_error": 0.6615199057857732,
+          "threshold": 0.6486219410648343,
+          "is_abnormal": false
+        }
+      }
+    },
+    {
+      "filename": "clip_normal_5.avi",
+      "true_label": "Normal",
+      "predicted_label": "Normal",
+      "predicted_label_keypoint": "Abnormal",
+      "is_correct": true,
+      "is_correct_keypoint": false,
+      "num_frames": 135,
+      "num_windows": 3,
+      "mean_error": 0.4973085472783869,
+      "max_error": 0.5202722996702264,
+      "min_error": 0.4808367440388967,
+      "std_error": 0.016741163138313503,
+      "abnormal_windows": 0,
+      "normal_windows": 3,
+      "abnormal_percentage": 0.0,
+      "all_errors": [
+        0.5202722996702264,
+        0.4908165981260377,
+        0.4808367440388967
+      ],
+      "keypoint_errors": {
+        "left_hip": {
+          "mean_error": 0.4331339702253458,
+          "std_error": 0.12694314630410802,
+          "max_error": 0.6079112129809966,
+          "threshold": 0.5543604445155327,
+          "is_abnormal": false
+        },
+        "right_hip": {
+          "mean_error": 0.49569584107507497,
+          "std_error": 0.09094154160141517,
+          "max_error": 0.616602992343631,
+          "threshold": 0.6172293541221003,
+          "is_abnormal": false
+        },
+        "left_knee": {
+          "mean_error": 0.4568112623694985,
+          "std_error": 0.06256827329821876,
+          "max_error": 0.5448859420096159,
+          "threshold": 0.5403470171983461,
+          "is_abnormal": false
+        },
+        "right_knee": {
+          "mean_error": 0.53809916683057,
+          "std_error": 0.09125363024393447,
+          "max_error": 0.6647678208919349,
+          "threshold": 0.5625000450807769,
+          "is_abnormal": false
+        },
+        "left_ankle": {
+          "mean_error": 0.5228934362774855,
+          "std_error": 0.08038942090095444,
+          "max_error": 0.6124312567326567,
+          "threshold": 0.5979195635077637,
+          "is_abnormal": false
+        },
+        "right_ankle": {
+          "mean_error": 0.3942979447677913,
+          "std_error": 0.0191492303682255,
+          "max_error": 0.4212425526368781,
+          "threshold": 0.6394362561662352,
+          "is_abnormal": false
+        },
+        "left_foot": {
+          "mean_error": 0.4847049913800377,
+          "std_error": 0.17048940694900705,
+          "max_error": 0.6900051343531197,
+          "threshold": 0.5445324308178958,
+          "is_abnormal": false
+        },
+        "right_foot": {
+          "mean_error": 0.6528317653012914,
+          "std_error": 0.13991265500648878,
+          "max_error": 0.7616916562284045,
+          "threshold": 0.6486219410648343,
+          "is_abnormal": true
+        }
+      }
+    },
+    {
+      "filename": "clip_normal_6_diagonal.avi",
+      "true_label": "Normal",
+      "predicted_label": "Normal",
+      "predicted_label_keypoint": "Normal",
+      "is_correct": true,
+      "is_correct_keypoint": true,
+      "num_frames": 120,
+      "num_windows": 3,
+      "mean_error": 0.05501895770277757,
+      "max_error": 0.0623380306174934,
+      "min_error": 0.04264691272961697,
+      "std_error": 0.008797136878406499,
+      "abnormal_windows": 0,
+      "normal_windows": 3,
+      "abnormal_percentage": 0.0,
+      "all_errors": [
+        0.0623380306174934,
+        0.04264691272961697,
+        0.06007192976122235
+      ],
+      "keypoint_errors": {
+        "left_hip": {
+          "mean_error": 0.04981129794007085,
+          "std_error": 0.01173868174068911,
+          "max_error": 0.061243393160678956,
+          "threshold": 0.5543604445155327,
+          "is_abnormal": false
+        },
+        "right_hip": {
+          "mean_error": 0.0443029062181838,
+          "std_error": 0.010201233109442102,
+          "max_error": 0.05562320946820544,
+          "threshold": 0.6172293541221003,
+          "is_abnormal": false
+        },
+        "left_knee": {
+          "mean_error": 0.05330277757277687,
+          "std_error": 0.012976962533668064,
+          "max_error": 0.07005258836558002,
+          "threshold": 0.5403470171983461,
+          "is_abnormal": false
+        },
+        "right_knee": {
+          "mean_error": 0.04173503248099669,
+          "std_error": 0.009820283151109022,
+          "max_error": 0.052369426463198816,
+          "threshold": 0.5625000450807769,
+          "is_abnormal": false
+        },
+        "left_ankle": {
+          "mean_error": 0.06113537270843448,
+          "std_error": 0.011339508060205486,
+          "max_error": 0.07391387332625979,
+          "threshold": 0.5979195635077637,
+          "is_abnormal": false
+        },
+        "right_ankle": {
+          "mean_error": 0.04429119557025495,
+          "std_error": 0.01082746154277308,
+          "max_error": 0.05694465840760118,
+          "threshold": 0.6394362561662352,
+          "is_abnormal": false
+        },
+        "left_foot": {
+          "mean_error": 0.07995437796010026,
+          "std_error": 0.010163782349349516,
+          "max_error": 0.09427976128976383,
+          "threshold": 0.5445324308178958,
+          "is_abnormal": false
+        },
+        "right_foot": {
+          "mean_error": 0.06561870117140271,
+          "std_error": 0.004260775393742792,
+          "max_error": 0.0712046872762504,
+          "threshold": 0.6486219410648343,
+          "is_abnormal": false
+        }
+      }
+    },
+    {
+      "filename": "clip_normal_7.avi",
+      "true_label": "Normal",
+      "predicted_label": "Normal",
+      "predicted_label_keypoint": "Abnormal",
+      "is_correct": true,
+      "is_correct_keypoint": false,
+      "num_frames": 155,
+      "num_windows": 4,
+      "mean_error": 0.5244853908753067,
+      "max_error": 0.5911018009001998,
+      "min_error": 0.3575020156646029,
+      "std_error": 0.09667690293232525,
+      "abnormal_windows": 0,
+      "normal_windows": 4,
+      "abnormal_percentage": 0.0,
+      "all_errors": [
+        0.5709448493895609,
+        0.5783928975468628,
+        0.5911018009001998,
+        0.3575020156646029
+      ],
+      "keypoint_errors": {
+        "left_hip": {
+          "mean_error": 0.40250200984935086,
+          "std_error": 0.15390881247973492,
+          "max_error": 0.5102960517519591,
+          "threshold": 0.5543604445155327,
+          "is_abnormal": false
+        },
+        "right_hip": {
+          "mean_error": 0.5391137492826533,
+          "std_error": 0.2375400294021143,
+          "max_error": 0.7389893465871359,
+          "threshold": 0.6172293541221003,
+          "is_abnormal": false
+        },
+        "left_knee": {
+          "mean_error": 0.4547256413141439,
+          "std_error": 0.09804327964622565,
+          "max_error": 0.6009977555781459,
+          "threshold": 0.5403470171983461,
+          "is_abnormal": false
+        },
+        "right_knee": {
+          "mean_error": 0.5231501842859227,
+          "std_error": 0.14038802026347735,
+          "max_error": 0.7524005048486041,
+          "threshold": 0.5625000450807769,
+          "is_abnormal": false
+        },
+        "left_ankle": {
+          "mean_error": 0.5937605273808623,
+          "std_error": 0.24909160940917624,
+          "max_error": 0.8642130069805012,
+          "threshold": 0.5979195635077637,
+          "is_abnormal": false
+        },
+        "right_ankle": {
+          "mean_error": 0.6435397540448178,
+          "std_error": 0.0951075093638361,
+          "max_error": 0.7860332610100147,
+          "threshold": 0.6394362561662352,
+          "is_abnormal": true
+        },
+        "left_foot": {
+          "mean_error": 0.4645033487183995,
+          "std_error": 0.0682903991292167,
+          "max_error": 0.5331951347029696,
+          "threshold": 0.5445324308178958,
+          "is_abnormal": false
+        },
+        "right_foot": {
+          "mean_error": 0.5745879121263028,
+          "std_error": 0.17416273286198766,
+          "max_error": 0.7309322630657573,
+          "threshold": 0.6486219410648343,
+          "is_abnormal": false
+        }
+      }
+    },
+    {
+      "filename": "clip_normal_7_offset.mp4",
+      "true_label": "Normal",
+      "predicted_label": "Normal",
+      "predicted_label_keypoint": "Normal",
+      "is_correct": true,
+      "is_correct_keypoint": true,
+      "num_frames": 187,
+      "num_windows": 5,
+      "mean_error": 0.5494611042816335,
+      "max_error": 0.7213026718807881,
+      "min_error": 0.28188740844771826,
+      "std_error": 0.15503897032082822,
+      "abnormal_windows": 2,
+      "normal_windows": 3,
+      "abnormal_percentage": 40.0,
+      "all_errors": [
+        0.509120885691061,
+        0.6814309523593223,
+        0.7213026718807881,
+        0.5535636030292782,
+        0.28188740844771826
+      ],
+      "keypoint_errors": {
+        "left_hip": {
+          "mean_error": 0.45310390434836123,
+          "std_error": 0.12296304889770211,
+          "max_error": 0.6066508934352522,
+          "threshold": 0.5543604445155327,
+          "is_abnormal": false
+        },
+        "right_hip": {
+          "mean_error": 0.5565950199412251,
+          "std_error": 0.2516571392360192,
+          "max_error": 0.9041703084496963,
+          "threshold": 0.6172293541221003,
+          "is_abnormal": false
+        },
+        "left_knee": {
+          "mean_error": 0.4873561540977618,
+          "std_error": 0.13651803644167512,
+          "max_error": 0.6079042598301404,
+          "threshold": 0.5403470171983461,
+          "is_abnormal": false
+        },
+        "right_knee": {
+          "mean_error": 0.5376413485364957,
+          "std_error": 0.1584968591091404,
+          "max_error": 0.6808508323429322,
+          "threshold": 0.5625000450807769,
+          "is_abnormal": false
+        },
+        "left_ankle": {
+          "mean_error": 0.5967582574494867,
+          "std_error": 0.24183882679520669,
+          "max_error": 0.9317396388284425,
+          "threshold": 0.5979195635077637,
+          "is_abnormal": false
+        },
+        "right_ankle": {
+          "mean_error": 0.6332810093483615,
+          "std_error": 0.16992779898131016,
+          "max_error": 0.8692236456078685,
+          "threshold": 0.6394362561662352,
+          "is_abnormal": false
+        },
+        "left_foot": {
+          "mean_error": 0.49169993526988476,
+          "std_error": 0.16933605877657018,
+          "max_error": 0.6663969758332107,
+          "threshold": 0.5445324308178958,
+          "is_abnormal": false
+        },
+        "right_foot": {
+          "mean_error": 0.6392532052614917,
+          "std_error": 0.3822950289310459,
+          "max_error": 1.1104668854993653,
+          "threshold": 0.6486219410648343,
+          "is_abnormal": false
+        }
+      }
+    }
+  ]
+}

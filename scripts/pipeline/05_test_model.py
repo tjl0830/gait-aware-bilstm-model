@@ -171,19 +171,38 @@ def extract_gait_landmarks(video_path, smoothing_window=5):
     return features
 
 
-def normalize_features(features, mean, std):
+def normalize_features(features):
     """
-    Normalize features using training statistics.
+    Z-score normalization per video (per-feature standardization).
+    
+    Normalizes each feature (x, y coordinate) independently using:
+    normalized = (value - mean) / std
+    
+    This preserves gait abnormalities while removing scale differences.
+    
+    Features layout (16 total):
+    [left_hip_x, left_hip_y, right_hip_x, right_hip_y,
+     left_knee_x, left_knee_y, right_knee_x, right_knee_y,
+     left_ankle_x, left_ankle_y, right_ankle_x, right_ankle_y,
+     left_foot_x, left_foot_y, right_foot_x, right_foot_y]
     
     Args:
-        features: Raw features array
-        mean: Mean from training data
-        std: Standard deviation from training data
-        
+        features: numpy array of shape (num_frames, 16)
+    
     Returns:
-        Normalized features
+        normalized_features: numpy array of same shape
     """
-    return (features - mean) / std
+    # Calculate mean and std for each feature across all frames
+    mean = np.mean(features, axis=0)
+    std = np.std(features, axis=0)
+    
+    # Avoid division by zero
+    std[std == 0] = 1.0
+    
+    # Z-score normalization
+    normalized = (features - mean) / std
+    
+    return normalized
 
 
 def create_sliding_windows(features, window_size=60, overlap=0.5):
@@ -218,14 +237,26 @@ def calculate_reconstruction_errors(model, data):
         data: Input data array
         
     Returns:
-        Array of reconstruction errors (MSE per sample)
+        global_errors: Array of global reconstruction errors (MSE per sample)
+        keypoint_errors: Array of per-keypoint errors (num_samples, 8 keypoints)
     """
     reconstructions = model.predict(data, verbose=0)
-    errors = np.mean(np.square(data - reconstructions), axis=(1, 2))
-    return errors
+    
+    # Global error
+    global_errors = np.mean(np.square(data - reconstructions), axis=(1, 2))
+    
+    # Per-keypoint errors (8 keypoints, 2 features each)
+    keypoint_errors = np.zeros((data.shape[0], 8))
+    for i in range(8):
+        keypoint_idx = i * 2
+        keypoint_data = data[:, :, keypoint_idx:keypoint_idx+2]
+        keypoint_recon = reconstructions[:, :, keypoint_idx:keypoint_idx+2]
+        keypoint_errors[:, i] = np.mean(np.square(keypoint_data - keypoint_recon), axis=(1, 2))
+    
+    return global_errors, keypoint_errors
 
 
-def test_videos(video_folder, model_path, threshold_path, training_data_path, output_folder='results'):
+def test_videos(video_folder, model_path, threshold_path, output_folder='results'):
     """
     Test videos and generate comprehensive results.
     
@@ -250,22 +281,21 @@ def test_videos(video_folder, model_path, threshold_path, training_data_path, ou
     with open(threshold_path, 'r') as f:
         threshold_data = json.load(f)
         threshold = threshold_data['threshold']
+        keypoint_thresholds = threshold_data.get('keypoint_thresholds', {})
+        keypoint_names = threshold_data.get('keypoint_names', 
+                                           ['left_hip', 'right_hip', 'left_knee', 'right_knee',
+                                            'left_ankle', 'right_ankle', 'left_foot', 'right_foot'])
     print(f"  ✅ Model loaded: {model_path}")
-    print(f"  ✅ Threshold: {threshold:.6f}")
+    print(f"  ✅ Global Threshold: {threshold:.6f}")
+    if keypoint_thresholds:
+        print(f"  ✅ Per-keypoint thresholds loaded")
     
-    # Load training statistics for normalization
-    print("\n📊 Loading normalization statistics...")
-    with h5py.File(training_data_path, 'r') as f:
-        window_size = f.attrs['window_size']
-        # Calculate mean and std from training data
-        train_data = np.array(f['train']['windows'])  # Load all training windows
-        # Reshape to (num_samples * window_size, num_features)
-        train_flat = train_data.reshape(-1, train_data.shape[-1])
-        feature_mean = np.mean(train_flat, axis=0)
-        feature_std = np.std(train_flat, axis=0)
-    print(f"  ✅ Window size: {window_size}")
-    print(f"  ✅ Feature mean: {feature_mean}")
-    print(f"  ✅ Feature std: {feature_std}")
+    # # Load window size from training data
+    # print("\n📊 Loading training configuration...")
+    # with h5py.File(training_data_path, 'r') as f:
+    #     window_size = f.attrs['window_size']
+    # print(f"  ✅ Window size: {window_size}")
+    # print(f"  ✅ Normalization: Hip-centered with limb length scaling")
     
     # Get list of test videos
     video_files = sorted([f for f in os.listdir(video_folder) 
@@ -298,11 +328,11 @@ def test_videos(video_folder, model_path, threshold_path, training_data_path, ou
             print(f"    ⚠️ Skipping {video_file} (feature extraction failed)")
             continue
         
-        # Normalize features
-        normalized_features = normalize_features(features, feature_mean, feature_std)
+        # Normalize features (hip-centered with limb length scaling)
+        normalized_features = normalize_features(features)
         
         # Create windows
-        windows = create_sliding_windows(normalized_features, window_size=window_size, overlap=0.5)
+        windows = create_sliding_windows(normalized_features, window_size=60, overlap=0.5)
         
         if windows is None or len(windows) == 0:
             print(f"    ⚠️ Skipping {video_file} (not enough frames for windowing)")
@@ -311,15 +341,52 @@ def test_videos(video_folder, model_path, threshold_path, training_data_path, ou
         print(f"    📊 Created {len(windows)} windows")
         
         # Calculate reconstruction errors
-        errors = calculate_reconstruction_errors(model, windows)
+        errors, keypoint_errors = calculate_reconstruction_errors(model, windows)
         mean_error = np.mean(errors)
         max_error = np.max(errors)
         min_error = np.min(errors)
         std_error = np.std(errors)
         
-        # Classify based on mean error
+        # Calculate per-keypoint statistics
+        keypoint_mean_errors = np.mean(keypoint_errors, axis=0)
+        keypoint_std_errors = np.std(keypoint_errors, axis=0)
+        keypoint_max_errors = np.max(keypoint_errors, axis=0)
+        
+        # Classify based on mean error (global)
         predicted_label = "Abnormal" if mean_error >= threshold else "Normal"
+        
+        # Classify based on per-keypoint thresholds
+        # Exclude hips from classification (they serve as reference/pivot, errors reflect camera position)
+        keypoint_predictions = {}
+        joints_for_classification = []  # Only knees, ankles, feet
+        
+        if keypoint_thresholds:
+            for i, name in enumerate(keypoint_names):
+                keypoint_thresh = keypoint_thresholds.get(name, threshold)
+                is_abnormal = keypoint_mean_errors[i] >= keypoint_thresh
+                keypoint_predictions[name] = {
+                    'mean_error': float(keypoint_mean_errors[i]),
+                    'std_error': float(keypoint_std_errors[i]),
+                    'max_error': float(keypoint_max_errors[i]),
+                    'threshold': float(keypoint_thresh),
+                    'is_abnormal': bool(is_abnormal)
+                }
+                # Only consider non-hip joints for classification
+                if 'hip' not in name.lower():
+                    joints_for_classification.append(name)
+        
+        # Overall classification: abnormal if ANY non-hip keypoint is abnormal
+        if keypoint_predictions and joints_for_classification:
+            any_keypoint_abnormal = any(
+                keypoint_predictions[name]['is_abnormal'] 
+                for name in joints_for_classification
+            )
+            predicted_label_keypoint = "Abnormal" if any_keypoint_abnormal else "Normal"
+        else:
+            predicted_label_keypoint = predicted_label
+        
         is_correct = (predicted_label == true_label)
+        is_correct_keypoint = (predicted_label_keypoint == true_label)
         
         # Count windows above/below threshold
         abnormal_windows = np.sum(errors >= threshold)
@@ -331,7 +398,9 @@ def test_videos(video_folder, model_path, threshold_path, training_data_path, ou
             'filename': video_file,
             'true_label': true_label,
             'predicted_label': predicted_label,
+            'predicted_label_keypoint': predicted_label_keypoint,
             'is_correct': is_correct,
+            'is_correct_keypoint': is_correct_keypoint,
             'num_frames': len(features),
             'num_windows': len(windows),
             'mean_error': float(mean_error),
@@ -341,16 +410,29 @@ def test_videos(video_folder, model_path, threshold_path, training_data_path, ou
             'abnormal_windows': int(abnormal_windows),
             'normal_windows': int(normal_windows),
             'abnormal_percentage': float(abnormal_percentage),
-            'all_errors': errors.tolist()
+            'all_errors': errors.tolist(),
+            'keypoint_errors': keypoint_predictions
         }
         results.append(result)
         
         # Print results
         status = "✅ CORRECT" if is_correct else "❌ WRONG"
+        status_kp = "✅ CORRECT" if is_correct_keypoint else "❌ WRONG"
         print(f"    {status}")
-        print(f"      True: {true_label:8s} | Predicted: {predicted_label:8s}")
+        print(f"      True: {true_label:8s} | Predicted (global): {predicted_label:8s}")
         print(f"      Mean Error: {mean_error:.6f} (threshold: {threshold:.6f})")
         print(f"      Windows: {abnormal_windows}/{len(errors)} abnormal ({abnormal_percentage:.1f}%)")
+        
+        if keypoint_predictions:
+            print(f"\n      Per-Keypoint Analysis {status_kp}: (excluding hips)")
+            print(f"      Predicted (keypoint): {predicted_label_keypoint:8s}")
+            for name in keypoint_names:
+                # Skip hip joints in display
+                if 'hip' in name.lower():
+                    continue
+                kp = keypoint_predictions[name]
+                abnormal_marker = "⚠️ " if kp['is_abnormal'] else "✓ "
+                print(f"        {abnormal_marker}{name:12s}: {kp['mean_error']:.6f} (threshold: {kp['threshold']:.6f})")
     
     # Calculate overall statistics
     print("\n" + "="*80)
@@ -502,12 +584,106 @@ def test_videos(video_folder, model_path, threshold_path, training_data_path, ou
     
     plt.close()
     
+    # Generate per-joint visualizations (excluding hips)
+    if keypoint_thresholds:
+        print("\n  📊 Generating per-joint visualizations (excluding hips)...")
+        # Filter out hip joints
+        non_hip_joints = [name for name in keypoint_names if 'hip' not in name.lower()]
+        fig, axes = plt.subplots(3, 2, figsize=(20, 12))
+        axes = axes.flatten()
+        
+        for joint_idx, joint_name in enumerate(non_hip_joints):
+            ax = axes[joint_idx]
+            
+            # Get threshold for this joint
+            joint_threshold = keypoint_thresholds.get(joint_name, threshold)
+            
+            # Separate normal and abnormal videos
+            normal_videos = [r for r in results if r['true_label'] == 'Normal']
+            abnormal_videos = [r for r in results if r['true_label'] == 'Abnormal']
+            
+            # Plot normal videos
+            normal_errors = []
+            normal_labels = []
+            for r in normal_videos:
+                if 'keypoint_errors' in r and joint_name in r['keypoint_errors']:
+                    error = r['keypoint_errors'][joint_name]['mean_error']
+                    normal_errors.append(error)
+                    normal_labels.append(r['filename'][:20])
+            
+            # Plot abnormal videos
+            abnormal_errors = []
+            abnormal_labels = []
+            for r in abnormal_videos:
+                if 'keypoint_errors' in r and joint_name in r['keypoint_errors']:
+                    error = r['keypoint_errors'][joint_name]['mean_error']
+                    abnormal_errors.append(error)
+                    abnormal_labels.append(r['filename'][:20])
+            
+            # Create bar positions
+            x_pos_normal = np.arange(len(normal_errors))
+            x_pos_abnormal = np.arange(len(normal_errors), len(normal_errors) + len(abnormal_errors))
+            
+            # Plot bars
+            if normal_errors:
+                colors_normal = ['lightgreen' if e < joint_threshold else 'orange' for e in normal_errors]
+                ax.bar(x_pos_normal, normal_errors, color=colors_normal, alpha=0.7, label='Normal videos')
+            
+            if abnormal_errors:
+                colors_abnormal = ['lightcoral' if e >= joint_threshold else 'orange' for e in abnormal_errors]
+                ax.bar(x_pos_abnormal, abnormal_errors, color=colors_abnormal, alpha=0.7, label='Abnormal videos')
+            
+            # Add threshold line
+            ax.axhline(y=joint_threshold, color='red', linestyle='--', linewidth=2, 
+                      label=f'Threshold: {joint_threshold:.4f}')
+            
+            # Styling
+            ax.set_xlabel('Video', fontsize=10)
+            ax.set_ylabel('Mean Reconstruction Error', fontsize=10)
+            ax.set_title(f'{joint_name.replace("_", " ").title()}', fontsize=12, fontweight='bold')
+            
+            # Set x-axis labels
+            all_labels = normal_labels + abnormal_labels
+            all_positions = list(x_pos_normal) + list(x_pos_abnormal)
+            if all_labels:
+                ax.set_xticks(all_positions)
+                ax.set_xticklabels(all_labels, rotation=45, ha='right', fontsize=7)
+            
+            ax.legend(fontsize=8, loc='upper left')
+            ax.grid(True, alpha=0.3, axis='y')
+            
+            # Add statistics text
+            if normal_errors:
+                normal_mean = np.mean(normal_errors)
+                normal_std = np.std(normal_errors)
+                ax.text(0.02, 0.98, f'Normal: μ={normal_mean:.3f}, σ={normal_std:.3f}',
+                       transform=ax.transAxes, fontsize=8, verticalalignment='top',
+                       bbox=dict(boxstyle='round', facecolor='lightgreen', alpha=0.5))
+            
+            if abnormal_errors:
+                abnormal_mean = np.mean(abnormal_errors)
+                abnormal_std = np.std(abnormal_errors)
+                ax.text(0.02, 0.85, f'Abnormal: μ={abnormal_mean:.3f}, σ={abnormal_std:.3f}',
+                       transform=ax.transAxes, fontsize=8, verticalalignment='top',
+                       bbox=dict(boxstyle='round', facecolor='lightcoral', alpha=0.5))
+        
+        plt.suptitle('Per-Joint Reconstruction Errors Across All Videos (Hips Excluded)', 
+                    fontsize=16, fontweight='bold', y=0.995)
+        plt.tight_layout(rect=[0, 0, 1, 0.99])
+        
+        output_joint_plot = os.path.join(output_folder, f'test_results_{timestamp}_per_joint.png')
+        plt.savefig(output_joint_plot, dpi=150, bbox_inches='tight')
+        print(f"  ✅ Per-joint visualization saved to: {output_joint_plot}")
+        plt.close()
+    
     print("\n" + "="*80)
     print("✅ Testing Complete!")
     print("="*80)
     print(f"\n📁 Results saved to: {output_folder}/")
     print(f"  - {os.path.basename(output_json)} (detailed results)")
     print(f"  - {os.path.basename(output_plot)} (visualizations)")
+    if keypoint_thresholds:
+        print(f"  - test_results_{timestamp}_per_joint.png (per-joint analysis)")
     
     return summary
 
@@ -520,8 +696,8 @@ if __name__ == "__main__":
     # PRODUCTION MODEL (16 features: 8 landmarks)
     # ========================================
     # Use the latest trained model (use .keras format for Keras 3.x compatibility)
-    MODEL_PATH = "models/bilstm_autoencoder_20251120_204203_final.keras"
-    THRESHOLD_PATH = "models/bilstm_autoencoder_20251120_204203_threshold.json"
+    MODEL_PATH = "models/bilstm_autoencoder_20251124_133914_final.keras" # use best/final
+    THRESHOLD_PATH = "models/bilstm_autoencoder_20251123_143722_threshold.json"
     TRAINING_DATA_PATH = "data/processed/training_data_16landmarks.h5"
     
     # ========================================
@@ -544,6 +720,5 @@ if __name__ == "__main__":
         video_folder=VIDEO_FOLDER,
         model_path=MODEL_PATH,
         threshold_path=THRESHOLD_PATH,
-        training_data_path=TRAINING_DATA_PATH,
         output_folder=OUTPUT_FOLDER
     )

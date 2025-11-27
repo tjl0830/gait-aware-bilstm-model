@@ -1,0 +1,63 @@
+{
+  "model_name": "bilstm_autoencoder_20251123_143027",
+  "timestamp": "20251123_143027",
+  "architecture": {
+    "sequence_length": 60,
+    "num_features": 16,
+    "latent_dim": 32,
+    "encoder": "BiLSTM(64) -> Dropout -> BiLSTM(32) -> Dense(latent_dim)",
+    "decoder": "RepeatVector -> BiLSTM(32) -> Dropout -> BiLSTM(64) -> Dense(num_features)"
+  },
+  "training": {
+    "epochs": 100,
+    "batch_size": 32,
+    "final_train_loss": 0.0701136663556099,
+    "final_val_loss": 0.053575657308101654,
+    "best_val_loss": 0.053575657308101654
+  },
+  "data": {
+    "train_size": 345,
+    "val_size": 50,
+    "test_size": 55
+  },
+  "threshold": {
+    "threshold": 0.08857247886271641,
+    "threshold_percentile": 85,
+    "train_errors_mean": 0.05790261299147016,
+    "train_errors_std": 0.0257207460348947,
+    "val_errors_mean": 0.053575665105824365,
+    "val_errors_std": 0.01577537763251088,
+    "test_errors_mean": 0.07255009225176524,
+    "test_errors_std": 0.02578749891183188,
+    "test_normal_rate": 80.0,
+    "keypoint_thresholds": {
+      "left_hip": 0.011813860015878485,
+      "right_hip": 0.013369093872824558,
+      "left_knee": 0.04009591191711746,
+      "right_knee": 0.05676897648665746,
+      "left_ankle": 0.12394157476177113,
+      "right_ankle": 0.11872637152745946,
+      "left_foot": 0.1538535426814603,
+      "right_foot": 0.16084011668250353
+    },
+    "keypoint_names": [
+      "left_hip",
+      "right_hip",
+      "left_knee",
+      "right_knee",
+      "left_ankle",
+      "right_ankle",
+      "left_foot",
+      "right_foot"
+    ]
+  },
+  "files": {
+    "model_keras": "bilstm_autoencoder_20251123_143027_final.keras",
+    "model_h5": "bilstm_autoencoder_20251123_143027_final.h5",
+    "best_model": "bilstm_autoencoder_20251123_143027_best.h5",
+    "threshold": "bilstm_autoencoder_20251123_143027_threshold.json",
+    "history": "bilstm_autoencoder_20251123_143027_history.json",
+    "training_plot": "bilstm_autoencoder_20251123_143027_training_history.png",
+    "error_plot": "bilstm_autoencoder_20251123_143027_reconstruction_errors.png"
+  }
+}

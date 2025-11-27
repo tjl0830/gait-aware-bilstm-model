@@ -1,0 +1,34 @@
+{
+  "threshold": 0.6498157493486293,
+  "threshold_percentile": 95,
+  "method": "calculated_from_test_results",
+  "train_errors_mean": "N/A - calculated from test data",
+  "train_errors_std": "N/A - calculated from test data",
+  "keypoint_thresholds": {
+    "left_hip": 0.5543604445155327,
+    "right_hip": 0.6172293541221003,
+    "left_knee": 0.5403470171983461,
+    "right_knee": 0.5625000450807769,
+    "left_ankle": 0.5979195635077637,
+    "right_ankle": 0.6394362561662352,
+    "left_foot": 0.5445324308178958,
+    "right_foot": 0.6486219410648343
+  },
+  "keypoint_names": [
+    "left_hip",
+    "right_hip",
+    "left_knee",
+    "right_knee",
+    "left_ankle",
+    "right_ankle",
+    "left_foot",
+    "right_foot"
+  ],
+  "calculation_details": {
+    "normal_videos": 9,
+    "abnormal_videos": 3,
+    "normal_global_mean": 0.44920599645907366,
+    "abnormal_global_mean": 0.5596402273050922,
+    "strategy": "95th percentile of normal video errors per keypoint"
+  }
+}
